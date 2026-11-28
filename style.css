@@ -194,8 +194,8 @@ h2{font:700 clamp(32px,4.4vw,54px)/1.03 var(--display);letter-spacing:-.03em;mar
 .who b{font-size:20px}
 
 /* pricing */
-.plans{display:grid;grid-template-columns:1fr 1fr;gap:18px;perspective:1400px;max-width:920px}
-@media (max-width:760px){.plans{grid-template-columns:1fr}}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;perspective:1400px;max-width:1140px}
+@media (max-width:980px){.plans{grid-template-columns:1fr;max-width:560px}}
 .plan{padding:30px;border-radius:22px;background:var(--panel);border:1px solid var(--line);transition:transform .4s ease;transform-style:preserve-3d;min-width:0}
 .plan.main{background:linear-gradient(165deg,rgba(255,157,60,.16),rgba(255,106,61,.05) 45%,rgba(255,255,255,.03));border-color:rgba(255,198,92,.45);
   box-shadow:0 40px 80px -40px rgba(255,140,50,.5)}

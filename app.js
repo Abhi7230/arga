@@ -42,24 +42,40 @@
     el.addEventListener("mouseleave", () => { el.style.transform = ""; });
   });
 
-  /* before/after loops: load and play only while on screen */
+  /* before/after loops: load and play only while on screen, and never while the reel player is open */
   const loops = document.querySelectorAll("video.loop");
+  const onScreen = new Set();
+  let playerOpen = false;
+  const wake = (v) => { if (!v.getAttribute("src")) v.src = v.dataset.src; if (!reduce) v.play().catch(() => {}); };
   if (loops.length) {
     const vio = "IntersectionObserver" in window ? new IntersectionObserver((es) => es.forEach((e) => {
       const v = e.target;
-      if (e.isIntersecting) { if (!v.getAttribute("src")) v.src = v.dataset.src; if (!reduce) v.play().catch(() => {}); }
-      else v.pause();
+      if (e.isIntersecting) { onScreen.add(v); if (!playerOpen) wake(v); }
+      else { onScreen.delete(v); v.pause(); }
     }), { threshold: 0.35 }) : null;
     loops.forEach((v) => { if (vio) vio.observe(v); else v.src = v.dataset.src; });
   }
+  /* give the reel all the bandwidth: pause the loops and stop the ones still downloading (they compete with the reel) */
+  const quietLoops = () => loops.forEach((v) => {
+    v.pause();
+    const n = v.buffered.length, full = n && v.duration && v.buffered.end(n - 1) >= v.duration - 0.5;
+    if (v.getAttribute("src") && !full) { v.removeAttribute("src"); v.load(); }
+  });
 
   /* the finished reel, with sound */
   const player = document.getElementById("player");
   if (player) {
     const pv = player.querySelector("video");
-    const close = () => { pv.pause(); pv.removeAttribute("src"); pv.load(); player.hidden = true; document.body.style.overflow = ""; };
+    let opener = null;
+    const close = () => {
+      pv.pause(); pv.removeAttribute("src"); pv.load(); player.hidden = true; document.body.style.overflow = "";
+      playerOpen = false; onScreen.forEach(wake);
+      if (opener) opener.focus();
+    };
     document.querySelectorAll("button.play").forEach((b) => b.addEventListener("click", () => {
+      opener = b; playerOpen = true; quietLoops();
       pv.poster = b.dataset.poster; pv.src = b.dataset.reel; player.hidden = false; document.body.style.overflow = "hidden";
+      player.querySelector(".x").focus();
       pv.play().catch(() => {});
     }));
     player.addEventListener("click", (e) => { if (e.target === player || e.target.closest(".x")) close(); });

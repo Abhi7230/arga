@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free trial · Arga</title>
+<meta name="description" content="Get one finished reel for your business, free. Send your photos or videos, tell us how you want it, and get it within 24 hours.">
+<meta property="og:title" content="Your first reel, free · Arga">
+<meta property="og:description" content="Send your photos or videos, tell us how you want it, get a finished reel within 24 hours.">
+<meta property="og:image" content="https://arga.co.in/og.png">
+<meta name="theme-color" content="#07080c">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23ffc65c'/><stop offset='1' stop-color='%23ff6a3d'/></linearGradient></defs><rect width='100' height='100' rx='24' fill='url(%23g)'/><text y='72' x='50' text-anchor='middle' font-size='62' font-weight='800' font-family='Arial,sans-serif' fill='%231a0f02'>A</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#07080c;--panel:rgba(255,255,255,.05);--panel2:rgba(255,255,255,.08);--line:rgba(255,255,255,.1);--line2:rgba(255,255,255,.18);
+--ink:#f3f1ec;--dim:#a3a7b3;--mute:#7a7f8c;--saffron:#ff9d3c;--marigold:#ffc65c;--ember:#ff6a3d;--mint:#3ddc97;--wa:#25d366;--bad:#ff7a6b;
+--display:"Bricolage Grotesque",Inter,system-ui,sans-serif;--body:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:radial-gradient(70vw 50vw at 85% -5%,rgba(255,157,60,.18),transparent 60%),radial-gradient(60vw 40vw at 0% 30%,rgba(255,106,61,.08),transparent 60%),var(--bg);
+background-attachment:fixed;color:var(--ink);font:16px/1.6 var(--body);-webkit-font-smoothing:antialiased;min-height:100vh}
+a{color:var(--marigold)}
+.top{display:flex;align-items:center;justify-content:space-between;max-width:760px;margin:0 auto;padding:16px 20px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.mark{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;font:800 18px/1 var(--display);color:#1a0f02;background:conic-gradient(from 210deg,var(--marigold),var(--saffron),var(--ember),var(--marigold))}
+.brand b{font:700 21px/1 var(--display)}
+.top small{color:var(--dim);font-size:13px}
+main{max-width:760px;margin:0 auto;padding:8px 20px 80px}
+h1{font:800 clamp(34px,7vw,52px)/1.02 var(--display);letter-spacing:-.03em;margin:18px 0 12px;text-wrap:balance}
+h1 em{font-style:normal;background:linear-gradient(100deg,var(--marigold),var(--saffron) 50%,var(--ember));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{color:var(--dim);font-size:17px;max-width:600px;margin:0 0 22px}
+.steps{display:flex;gap:8px;margin:0 0 18px;flex-wrap:wrap}
+.steps span{font-size:13px;color:var(--mute);padding:6px 11px;border-radius:999px;border:1px solid var(--line)}
+.steps span.on{color:#1d1103;background:linear-gradient(180deg,var(--marigold),var(--saffron));border-color:transparent;font-weight:650}
+.steps span.done{color:var(--mint);border-color:rgba(61,220,151,.35)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;margin:0 0 16px}
+.card h2{font:700 22px/1.2 var(--display);margin:0 0 6px}
+.card p.sub{color:var(--dim);margin:0 0 16px;font-size:15px}
+label{display:block;font-size:14px;font-weight:600;margin:14px 0 6px}
+label small{color:var(--mute);font-weight:400}
+input,textarea,select{width:100%;font:16px/1.4 var(--body);color:var(--ink);background:rgba(0,0,0,.35);border:1px solid var(--line2);border-radius:12px;padding:12px 14px;min-height:48px}
+textarea{min-height:92px;resize:vertical}
+input:focus,textarea:focus{outline:2px solid var(--saffron);outline-offset:1px;border-color:transparent}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+@media(max-width:560px){.row{grid-template-columns:1fr}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:650 16px/1 var(--body);border-radius:12px;padding:14px 22px;min-height:50px;border:0;cursor:pointer;text-decoration:none}
+.btn.primary{color:#1d1103;background:linear-gradient(180deg,var(--marigold),var(--saffron));box-shadow:0 10px 30px -10px rgba(255,157,60,.7)}
+.btn.wa{color:#04210f;background:var(--wa);font-size:17px}
+.btn.ghost{color:var(--ink);background:var(--panel2);border:1px solid var(--line2)}
+.btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.btn.wide{width:100%}
+.err{color:var(--bad);font-size:14.5px;margin:10px 0 0;min-height:1em}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{font:500 14.5px/1.2 var(--body);color:var(--ink);background:rgba(0,0,0,.3);border:1px solid var(--line2);border-radius:999px;padding:10px 14px;min-height:44px;cursor:pointer}
+.chips button.on{background:rgba(255,157,60,.16);border-color:var(--saffron);color:var(--marigold)}
+.ver{display:grid;gap:14px}
+.vbox{border:1px solid var(--line2);border-radius:14px;padding:16px}
+.vbox h3{margin:0 0 4px;font-size:16px;display:flex;align-items:center;gap:8px}
+.ok{color:var(--mint);font-weight:650}
+.code{font:700 22px/1 ui-monospace,Consolas,monospace;letter-spacing:.08em;color:var(--marigold)}
+.inline{display:flex;gap:10px}
+.inline input{flex:1;letter-spacing:.3em;font-size:20px;text-align:center}
+.drop{border:2px dashed var(--line2);border-radius:16px;padding:26px 16px;text-align:center;color:var(--dim);cursor:pointer}
+.drop.over{border-color:var(--saffron);background:rgba(255,157,60,.06)}
+.drop b{color:var(--ink);font-size:17px;display:block;margin-bottom:4px}
+.files{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+.files li{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px}
+.files .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.files .bar{grid-column:1/-1;height:6px;border-radius:6px;background:rgba(255,255,255,.08);overflow:hidden}
+.files .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--saffron),var(--marigold));transition:width .3s}
+.files li.done .bar i{background:var(--mint)}
+.files .x{background:none;border:0;color:var(--mute);font-size:20px;cursor:pointer;min-width:36px;min-height:36px}
+.tips{color:var(--mute);font-size:13.5px;margin:10px 0 0}
+.fine{color:var(--mute);font-size:13px;margin-top:14px}
+.hide{display:none!important}
+.spin{width:18px;height:18px;border-radius:50%;border:2px solid rgba(0,0,0,.25);border-top-color:#1d1103;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+@media(prefers-reduced-motion:reduce){.spin{animation:none}}
+</style>
+</head>
+<body>
+<header class="top"><a class="brand" href="https://arga.co.in/"><span class="mark">A</span><b>Arga</b></a><small>One free reel per business</small></header>
+<main>
+<h1>Your first reel, <em>free</em>.</h1>
+<p class="lede">Send your photos or videos, tell us how you want it, and get back a finished reel with a caption, usually within 24 hours.</p>
+<div class="steps" id="steps"><span data-s="1">1 · Details</span><span data-s="2">2 · Verify</span><span data-s="3">3 · Your reel</span><span data-s="4">4 · Upload</span></div>
+
+<section class="card" id="s1">
+  <h2>About your business</h2>
+  <p class="sub">We use this to make the reel fit your business.</p>
+  <form id="f1" novalidate>
+    <div class="row">
+      <div><label for="name">Your name</label><input id="name" autocomplete="name" required></div>
+      <div><label for="business">Business name</label><input id="business" autocomplete="organization" required></div>
+    </div>
+    <div class="row">
+      <div><label for="city">City</label><input id="city" autocomplete="address-level2"></div>
+      <div><label for="ig">Instagram <small>(optional)</small></label><input id="ig" placeholder="@yourbusiness" autocapitalize="off"></div>
+    </div>
+    <label for="email">Email <small>(we send a code here)</small></label><input id="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" required>
+    <div class="hp" aria-hidden="true"><label>Website<input id="website" tabindex="-1" autocomplete="off"></label></div>
+    <p class="err" id="e1"></p>
+    <button class="btn primary wide" id="b1" type="submit">Continue</button>
+    <p class="fine">Next we verify your email and your WhatsApp number, so each business gets one free reel. By continuing you agree to the <a href="https://arga.co.in/terms.html">Terms</a> and <a href="https://arga.co.in/privacy.html">Privacy</a>.</p>
+  </form>
+</section>
+
+<section class="card hide" id="s2">
+  <h2>Verify it's you</h2>
+  <p class="sub">Two quick checks. This page moves on by itself when both are done.</p>
+  <div class="ver">
+    <div class="vbox" id="vEmail">
+      <h3>1. Email <span class="ok hide" id="okE">✓ verified</span></h3>
+      <div id="emailForm">
+        <p class="sub" style="margin:0 0 10px">Type the 6-digit code we sent to <b id="maskE"></b>. Check spam or promotions if it's not in your inbox.</p>
+        <div class="inline"><input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••"><button class="btn primary" id="bV">Verify</button></div>
+        <p class="err" id="e2"></p>
+        <button class="btn ghost" id="bR" style="min-height:44px;padding:10px 16px;font-size:14px">Send a new code</button>
+      </div>
+    </div>
+    <div class="vbox" id="vWa">
+      <h3>2. WhatsApp <span class="ok hide" id="okW">✓ verified</span></h3>
+      <div id="waForm">
+        <p class="sub" style="margin:0 0 12px">Tap the button, then just press <b>send</b> in WhatsApp. We'll also send your reel there.</p>
+        <a class="btn wa wide" id="waBtn" href="#" target="_blank" rel="noopener">Verify on WhatsApp</a>
+        <p class="tips">On a computer? Send <span class="code" id="waCode"></span> to <b>+91 62039 25894</b> on WhatsApp.</p>
+        <p class="err" id="eW"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="card hide" id="s3">
+  <h2>How do you want your reel?</h2>
+  <p class="sub">Pick what fits. Write anything else in your own words; we read every word.</p>
+  <label>What should this reel do?</label>
+  <div class="chips" data-k="goal"><button>Get enquiries</button><button>Show a property or product</button><button>Show my work</button><button>Introduce my business</button><button>Promote an offer or event</button></div>
+  <label>Style</label>
+  <div class="chips" data-k="style"><button>Talking to camera</button><button>Walkthrough / tour</button><button>Before → after</button><button>Fast montage to music</button><button>Arga decides</button></div>
+  <label>Language for text on screen</label>
+  <div class="chips" data-k="language"><button>Hinglish</button><button>English</button><button>Hindi</button></div>
+  <label>Ending</label>
+  <div class="chips" data-k="cta"><button>DM us</button><button>Call us</button><button>WhatsApp us</button><button>Visit us</button><button>Follow us</button></div>
+  <label>Music</label>
+  <div class="chips" data-k="music"><button>Upbeat</button><button>Calm</button><button>No music</button></div>
+  <label for="tos">Text to show <small>(offer, location, phone; optional)</small></label><textarea id="tos" placeholder="e.g. 3 BHK in Sector 150, Noida · ready to move · call 98xxxxxx"></textarea>
+  <label for="ref">A reel you like <small>(link, optional)</small></label><input id="ref" placeholder="https://www.instagram.com/reel/..." autocapitalize="off">
+  <label for="notes">Anything else? <small>(how you want it, in your own words)</small></label><textarea id="notes" placeholder="e.g. Start with the balcony view, keep it under 30 seconds, show our logo at the end"></textarea>
+  <p class="err" id="e3"></p>
+  <button class="btn primary wide" id="b3">Next: upload photos or videos</button>
+</section>
+
+<section class="card hide" id="s4">
+  <h2>Upload your photos or videos</h2>
+  <p class="sub">Straight from your phone is perfect. Upright clips work best.</p>
+  <div class="drop" id="drop" tabindex="0" role="button"><b>Tap to choose files</b>or drop them here<input id="pick" type="file" multiple accept="image/*,video/*" class="hide"></div>
+  <p class="tips">3 to 12 files · videos or photos · up to 1.5 GB in total. Keep this page open while files upload.</p>
+  <ul class="files" id="files"></ul>
+  <p class="err" id="e4"></p>
+  <button class="btn primary wide" id="b4" disabled>Make my reel</button>
+  <button class="btn ghost wide" id="back3" style="margin-top:10px">Back to the brief</button>
+</section>
+</main>
+<script>
+{
+const API = location.hostname.endsWith('sslip.io') || location.hostname === 'localhost' ? '' : 'https://arga.44-206-51-24.sslip.io';
+const $ = s => document.querySelector(s);
+const KEY = 'arga_trial_token';
+let token = new URLSearchParams(location.search).get('o') || store('get') || '';
+let order = null, poll = null, brief = {}, uploads = [];
+
+function store(op, v){try{if(op==='get')return localStorage.getItem(KEY);if(op==='set')localStorage.setItem(KEY,v);if(op==='del')localStorage.removeItem(KEY)}catch(e){return null}}
+async function api(path, body){
+  const r = await fetch(API + path, body === undefined ? {} : {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)});
+  let j = {}; try { j = await r.json() } catch(e) {}
+  if (!r.ok) throw Object.assign(new Error(j.error || 'Something went wrong. Please try again.'), {status:r.status, data:j});
+  return j;
+}
+function busy(btn, on, text){ if(on){btn.dataset.t=btn.textContent;btn.disabled=true;btn.innerHTML='<span class="spin"></span>'} else {btn.disabled=false;btn.textContent=text||btn.dataset.t} }
+function show(step){
+  for (const n of [1,2,3,4]) $('#s'+n).classList.toggle('hide', n !== step);
+  document.querySelectorAll('#steps span').forEach(s => { const n = +s.dataset.s; s.className = n === step ? 'on' : n < step ? 'done' : '' });
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+async function load(){
+  if (!token) return show(1);
+  try { order = await api('/api/trial/order?t=' + encodeURIComponent(token)) }
+  catch(e){ store('del'); token=''; return show(1) }
+  const st = order.status;
+  if (st === 'cancelled') { store('del'); token=''; return show(1) }
+  store('set', token);
+  if (['queued','editing','checking','review','ready','failed'].includes(st)) { location.href = 'status.html?o=' + encodeURIComponent(token); return }
+  if (st === 'verify') { paintVerify(); show(2); startPoll(); return }
+  if (st === 'brief') {
+    if (order.brief) {
+      brief = order.brief; fillBrief();
+      uploads = (order.files || []).filter(f => f.done).map(f => ({idx:f.idx, file:{name:f.name, size:f.size}, sent:f.size, state:'done'}));
+      for (const f of (order.files || []).filter(f => !f.done)) api('/api/trial/remove', {token, idx:f.idx}).catch(() => {});
+      paintFiles(); show(4)
+    } else { show(3) }
+  }
+}
+function paintVerify(){
+  $('#maskE').textContent = order.email;
+  $('#okE').classList.toggle('hide', !order.email_verified); $('#emailForm').classList.toggle('hide', order.email_verified);
+  $('#okW').classList.toggle('hide', !order.wa_verified); $('#waForm').classList.toggle('hide', order.wa_verified);
+  if (order.wa_link) { $('#waBtn').href = order.wa_link; $('#waCode').textContent = order.wa_code }
+  if (!order.wa_line) $('#eW').textContent = "Our WhatsApp line is reconnecting. Send the message anyway; it gets verified as soon as we're back.";
+}
+function startPoll(){
+  clearInterval(poll);
+  poll = setInterval(async () => {
+    try { order = await api('/api/trial/order?t=' + encodeURIComponent(token)) } catch(e) { return }
+    paintVerify();
+    if (order.status === 'brief') { clearInterval(poll); show(3) }
+  }, 3000);
+}
+$('#f1').addEventListener('submit', async ev => {
+  ev.preventDefault(); $('#e1').textContent = '';
+  const body = {name:$('#name').value, business:$('#business').value, city:$('#city').value, ig:$('#ig').value, email:$('#email').value, website:$('#website').value};
+  if (!body.name.trim() || !body.business.trim()) return $('#e1').textContent = 'Please add your name and your business name.';
+  if (!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(body.email.trim())) return $('#e1').textContent = 'Please check your email address.';
+  const b = $('#b1'); busy(b, true);
+  try { const j = await api('/api/trial/start', body); token = j.token; store('set', token); await load() }
+  catch(e){ $('#e1').textContent = e.message }
+  finally { busy(b, false, 'Continue') }
+});
+$('#bV').addEventListener('click', async () => {
+  $('#e2').textContent = ''; const b = $('#bV'); busy(b, true);
+  try { await api('/api/trial/verify', {token, code:$('#code').value}); order.email_verified = true; paintVerify(); await load() }
+  catch(e){ $('#e2').textContent = e.message }
+  finally { busy(b, false, 'Verify') }
+});
+$('#code').addEventListener('input', e => { if (e.target.value.replace(/\D/g,'').length === 6) $('#bV').click() });
+$('#bR').addEventListener('click', async () => {
+  $('#e2').textContent = '';
+  try { await api('/api/trial/resend', {token}); $('#e2').textContent = 'New code sent.' } catch(e){ $('#e2').textContent = e.message }
+});
+document.querySelectorAll('.chips').forEach(g => g.addEventListener('click', e => {
+  const btn = e.target.closest('button'); if (!btn) return; e.preventDefault();
+  g.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === btn)); brief[g.dataset.k] = btn.textContent;
+}));
+function fillBrief(){
+  document.querySelectorAll('.chips').forEach(g => g.querySelectorAll('button').forEach(x => x.classList.toggle('on', x.textContent === brief[g.dataset.k])));
+  $('#tos').value = brief.text_on_screen || ''; $('#ref').value = brief.ref_link || ''; $('#notes').value = brief.notes || '';
+}
+$('#b3').addEventListener('click', async () => {
+  $('#e3').textContent = '';
+  brief.text_on_screen = $('#tos').value; brief.ref_link = $('#ref').value; brief.notes = $('#notes').value;
+  if (!brief.goal && !brief.notes.trim()) return $('#e3').textContent = 'Pick what the reel should do, or write it in your own words.';
+  const b = $('#b3'); busy(b, true);
+  try { await api('/api/trial/brief', {token, brief}); paintFiles(); show(4) } catch(e){ $('#e3').textContent = e.message }
+  finally { busy(b, false, 'Next: upload photos or videos') }
+});
+$('#back3').addEventListener('click', () => { fillBrief(); show(3) });
+
+// uploads: 8 MB chunks, two files at a time, resumes from what the server already has
+const CH = 8 * 1024 * 1024;
+const drop = $('#drop'), pick = $('#pick');
+drop.addEventListener('click', () => pick.click());
+drop.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick.click() } });
+drop.addEventListener('dragover', e => { e.preventDefault(); drop.classList.add('over') });
+drop.addEventListener('dragleave', () => drop.classList.remove('over'));
+drop.addEventListener('drop', e => { e.preventDefault(); drop.classList.remove('over'); add([...e.dataTransfer.files]) });
+pick.addEventListener('change', () => { add([...pick.files]); pick.value = '' });
+function fmt(n){ return n > 1048576 ? (n/1048576).toFixed(n > 1e8 ? 0 : 1) + ' MB' : Math.max(1, Math.round(n/1024)) + ' KB' }
+function nextIdx(){ const used = new Set(uploads.map(u => u.idx)); for (let i=0;i<12;i++) if (!used.has(i)) return i; return -1 }
+function add(list){
+  $('#e4').textContent = '';
+  for (const f of list) {
+    if (!/^(image|video)\//.test(f.type) && !/\.(heic|heif|mov|mp4|m4v|jpg|jpeg|png|webp)$/i.test(f.name)) { $('#e4').textContent = f.name + ' is not a photo or video.'; continue }
+    const idx = nextIdx(); if (idx < 0) { $('#e4').textContent = 'Up to 12 files per trial.'; break }
+    const total = uploads.reduce((s,u) => s + u.file.size, 0) + f.size;
+    if (total > 1536 * 1048576) { $('#e4').textContent = "That's more than 1.5 GB in total. Please pick fewer or shorter clips."; break }
+    uploads.push({idx, file:f, sent:0, state:'wait'});
+  }
+  paintFiles(); pump();
+}
+function paintFiles(){
+  const ul = $('#files'); ul.innerHTML = '';
+  for (const u of uploads) {
+    const li = document.createElement('li'); if (u.state === 'done') li.className = 'done';
+    const nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = u.file.name;
+    const right = document.createElement('span');
+    right.innerHTML = '<small style="color:var(--mute)"></small> <button class="x" aria-label="Remove">×</button>';
+    right.querySelector('small').textContent = u.state === 'done' ? '✓ ' + fmt(u.file.size) : u.state === 'err' ? 'retrying…' : Math.round(100 * u.sent / u.file.size) + '% of ' + fmt(u.file.size);
+    right.querySelector('.x').onclick = () => remove(u);
+    const bar = document.createElement('div'); bar.className = 'bar'; bar.innerHTML = '<i></i>'; bar.firstChild.style.width = (100 * u.sent / u.file.size) + '%';
+    li.append(nm, right, bar); ul.append(li);
+  }
+  $('#b4').disabled = !uploads.length || uploads.some(u => u.state !== 'done');
+}
+async function remove(u){
+  u.state = 'removed'; uploads = uploads.filter(x => x !== u); paintFiles();
+  try { await api('/api/trial/remove', {token, idx:u.idx}) } catch(e) {}
+}
+let active = 0;
+function pump(){ while (active < 2) { const u = uploads.find(x => x.state === 'wait'); if (!u) break; active++; send(u).finally(() => { active--; paintFiles(); pump() }) } }
+async function send(u){
+  u.state = 'up'; let tries = 0;
+  while (u.sent < u.file.size && u.state !== 'removed') {
+    const end = Math.min(u.sent + CH, u.file.size);
+    const url = API + '/api/trial/upload?t=' + encodeURIComponent(token) + '&f=' + u.idx + '&name=' + encodeURIComponent(u.file.name) + '&size=' + u.file.size + '&off=' + u.sent;
+    try {
+      const r = await fetch(url, {method:'POST', headers:{'Content-Type':'application/octet-stream'}, body:u.file.slice(u.sent, end)});
+      const j = await r.json().catch(() => ({}));
+      if (r.status === 409 && typeof j.received === 'number') { u.sent = j.received; continue }
+      if (!r.ok) { if (r.status >= 400 && r.status < 500) { u.state = 'err'; $('#e4').textContent = j.error || 'Upload refused.'; uploads = uploads.filter(x => x !== u); return } throw new Error(j.error) }
+      u.sent = j.received; tries = 0; if (u.state === 'err') u.state = 'up'; paintFiles();
+    } catch(e) {
+      tries++; u.state = 'err'; paintFiles();
+      if (tries > 8) { $('#e4').textContent = 'Upload keeps failing. Check your internet and add the file again.'; uploads = uploads.filter(x => x !== u); return }
+      await new Promise(r => setTimeout(r, Math.min(15000, 1000 * 2 ** tries)));
+    }
+  }
+  if (u.state !== 'removed') u.state = 'done';
+}
+$('#b4').addEventListener('click', async () => {
+  $('#e4').textContent = ''; const b = $('#b4'); busy(b, true);
+  try { await api('/api/trial/submit', {token}); location.href = 'status.html?o=' + encodeURIComponent(token) }
+  catch(e){ $('#e4').textContent = e.message; busy(b, false, 'Make my reel') }
+});
+window.addEventListener('beforeunload', e => { if (uploads.some(u => u.state === 'up' || u.state === 'wait')) { e.preventDefault(); e.returnValue = '' } });
+load();
+}
+</script>
+</body>
+</html>

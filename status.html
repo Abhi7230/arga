@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your reel · Arga</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#07080c">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23ffc65c'/><stop offset='1' stop-color='%23ff6a3d'/></linearGradient></defs><rect width='100' height='100' rx='24' fill='url(%23g)'/><text y='72' x='50' text-anchor='middle' font-size='62' font-weight='800' font-family='Arial,sans-serif' fill='%231a0f02'>A</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#07080c;--panel:rgba(255,255,255,.05);--line:rgba(255,255,255,.1);--line2:rgba(255,255,255,.18);--ink:#f3f1ec;--dim:#a3a7b3;--mute:#7a7f8c;
+--saffron:#ff9d3c;--marigold:#ffc65c;--ember:#ff6a3d;--mint:#3ddc97;--wa:#25d366;--display:"Bricolage Grotesque",Inter,system-ui,sans-serif;--body:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:radial-gradient(70vw 50vw at 85% -5%,rgba(255,157,60,.18),transparent 60%),var(--bg);background-attachment:fixed;color:var(--ink);font:16px/1.6 var(--body);-webkit-font-smoothing:antialiased;min-height:100vh}
+a{color:var(--marigold)}
+.top{display:flex;align-items:center;justify-content:space-between;max-width:760px;margin:0 auto;padding:16px 20px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.mark{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;font:800 18px/1 var(--display);color:#1a0f02;background:conic-gradient(from 210deg,var(--marigold),var(--saffron),var(--ember),var(--marigold))}
+.brand b{font:700 21px/1 var(--display)}
+main{max-width:760px;margin:0 auto;padding:8px 20px 80px}
+h1{font:800 clamp(30px,6.5vw,46px)/1.05 var(--display);letter-spacing:-.03em;margin:16px 0 8px;text-wrap:balance}
+.lede{color:var(--dim);margin:0 0 22px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;margin:0 0 16px}
+.track{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.track li{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;padding:10px 0;position:relative}
+.track li::before{content:"";position:absolute;left:16px;top:38px;bottom:-10px;width:2px;background:var(--line)}
+.track li:last-child::before{display:none}
+.dot{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--line2);color:var(--mute);font-size:15px;font-weight:700;background:var(--bg);position:relative;z-index:1}
+.track li.done .dot{background:var(--mint);border-color:var(--mint);color:#04210f}
+.track li.now .dot{border-color:var(--saffron);color:var(--marigold);box-shadow:0 0 0 0 rgba(255,157,60,.6);animation:pulse 1.8s infinite}
+.track b{display:block;font-size:16.5px}
+.track small{color:var(--mute);font-size:14px}
+.track li.now b{color:var(--marigold)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,157,60,.55)}70%{box-shadow:0 0 0 12px rgba(255,157,60,0)}100%{box-shadow:0 0 0 0 rgba(255,157,60,0)}}
+.bar{height:6px;border-radius:6px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;width:30%;background:linear-gradient(90deg,transparent,var(--saffron),transparent);animation:slide 1.6s ease-in-out infinite}
+@keyframes slide{0%{transform:translateX(-100%)}100%{transform:translateX(340%)}}
+.player{display:grid;grid-template-columns:minmax(0,320px) 1fr;gap:22px;align-items:start}
+@media(max-width:640px){.player{grid-template-columns:1fr}}
+video{width:100%;aspect-ratio:9/16;border-radius:16px;background:#000;border:1px solid var(--line2);display:block}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:650 16px/1 var(--body);border-radius:12px;padding:14px 20px;min-height:50px;border:0;cursor:pointer;text-decoration:none;width:100%;margin:0 0 10px}
+.btn.primary{color:#1d1103;background:linear-gradient(180deg,var(--marigold),var(--saffron))}
+.btn.wa{color:#04210f;background:var(--wa)}
+.btn.ghost{color:var(--ink);background:rgba(255,255,255,.07);border:1px solid var(--line2)}
+.cap{white-space:pre-wrap;background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14.5px;max-height:220px;overflow:auto;margin:6px 0 10px}
+h2{font:700 21px/1.2 var(--display);margin:0 0 8px}
+.mute{color:var(--mute);font-size:14px}
+.hide{display:none!important}
+@media(prefers-reduced-motion:reduce){.track li.now .dot,.bar i{animation:none}}
+</style>
+</head>
+<body>
+<header class="top"><a class="brand" href="https://arga.co.in/"><span class="mark">A</span><b>Arga</b></a><span class="mute" id="biz"></span></header>
+<main>
+<h1 id="title">Your reel is on its way</h1>
+<p class="lede" id="lede">We'll WhatsApp you the moment it's ready. You can close this page.</p>
+
+<section class="card hide" id="ready">
+  <div class="player">
+    <video id="vid" controls playsinline preload="metadata"></video>
+    <div>
+      <h2>Your reel is ready</h2>
+      <a class="btn primary" id="dl" href="#">Download the reel</a>
+      <p class="mute" style="margin:6px 0 0">Caption to post with it:</p>
+      <div class="cap" id="cap"></div>
+      <button class="btn ghost" id="copy">Copy caption</button>
+      <div class="card" style="margin:12px 0 0;padding:16px">
+        <h2 style="font-size:18px">Want reels like this every week?</h2>
+        <p class="mute" style="margin:0 0 12px">Arga Autopilot makes your reels and posts them for you. You just send clips on WhatsApp.</p>
+        <a class="btn wa" href="https://wa.me/916203925894?text=Hi%20Arga%2C%20I%20loved%20my%20free%20reel.%20I%27d%20like%20more." target="_blank" rel="noopener">Get more reels on WhatsApp</a>
+        <a class="btn ghost" href="https://arga.co.in/#pricing">See plans</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="card" id="progress">
+  <ol class="track" id="track"></ol>
+  <div class="bar" id="busy"><i></i></div>
+  <p class="mute" id="note" style="margin:12px 0 0"></p>
+</section>
+
+<section class="card hide" id="nf"><h2>We can't find this trial</h2><p class="mute">The link may be incomplete. <a href="trial.html">Start a free trial</a> or WhatsApp +91 62039 25894.</p></section>
+</main>
+<script>
+{
+const API = location.hostname.endsWith('sslip.io') || location.hostname === 'localhost' ? '' : 'https://arga.44-206-51-24.sslip.io';
+const $ = s => document.querySelector(s);
+const token = new URLSearchParams(location.search).get('o') || '';
+const STEPS = [['received','Files received','Your photos and videos reached Arga'],['queued','In the queue','Waiting for an editing slot'],
+  ['editing','Editing your reel','Picking the best moments, cutting, text, music'],['checking','Final check','Sound, text and every frame checked'],['ready','Ready','Watch, download and post']];
+const ORDER = {queued:1, editing:2, checking:3, review:3, ready:4, failed:2};
+let timer = null, shown = false;
+function paint(o){
+  $('#biz').textContent = o.business || '';
+  if (o.status === 'verify' || o.status === 'brief') { location.href = 'trial.html?o=' + encodeURIComponent(token); return }
+  const at = ORDER[o.status] ?? 0, ol = $('#track'); ol.innerHTML = '';
+  STEPS.forEach(([k, b, s], i) => {
+    const li = document.createElement('li'); li.className = i < at || o.status === 'ready' ? 'done' : i === at ? 'now' : '';
+    li.innerHTML = '<span class="dot"></span><span><b></b><small></small></span>';
+    li.querySelector('.dot').textContent = li.className === 'done' ? '✓' : String(i + 1);
+    li.querySelector('b').textContent = b;
+    let sub = s; if (i === at && o.note && o.status !== 'ready') sub = o.note;
+    if (k === 'queued' && o.status === 'queued' && o.queue_ahead) sub = o.queue_ahead + (o.queue_ahead === 1 ? ' reel' : ' reels') + ' ahead of yours';
+    li.querySelector('small').textContent = sub; ol.append(li);
+  });
+  $('#busy').classList.toggle('hide', !['queued','editing','checking','review'].includes(o.status));
+  if (o.status === 'failed') { $('#title').textContent = 'We hit a problem'; $('#lede').textContent = "Something went wrong while editing. Arga will message you on WhatsApp and fix it."; }
+  if (o.status === 'ready') {
+    $('#title').textContent = 'Your reel is ready 🎬'; $('#lede').textContent = 'Made for ' + o.business + '. Post it as it is, or tell us what to change on WhatsApp.';
+    $('#progress').classList.add('hide'); $('#ready').classList.remove('hide');
+    if (!shown) { shown = true; $('#vid').poster = API + o.poster; $('#vid').src = API + o.video; $('#dl').href = API + o.download; $('#cap').textContent = o.caption || '' }
+    clearInterval(timer);
+  } else {
+    $('#note').textContent = o.submitted ? 'Sent ' + new Date(o.submitted).toLocaleString([], {day:'numeric', month:'short', hour:'numeric', minute:'2-digit'}) + '. Most reels are ready within 24 hours.' : '';
+  }
+}
+async function tick(){
+  if (!token) { $('#nf').classList.remove('hide'); $('#progress').classList.add('hide'); return }
+  try {
+    const r = await fetch(API + '/api/trial/order?t=' + encodeURIComponent(token));
+    if (r.status === 404) { $('#nf').classList.remove('hide'); $('#progress').classList.add('hide'); clearInterval(timer); return }
+    paint(await r.json());
+  } catch(e) {}
+}
+$('#copy').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText($('#cap').textContent); $('#copy').textContent = 'Copied ✓' } catch(e) { $('#copy').textContent = 'Select the text above to copy' }
+  setTimeout(() => $('#copy').textContent = 'Copy caption', 2500);
+});
+tick(); timer = setInterval(tick, 5000);
+}
+</script>
+</body>
+</html>

@@ -45,6 +45,12 @@ video{width:100%;aspect-ratio:9/16;border-radius:16px;background:#000;border:1px
 .btn.primary{color:#1d1103;background:linear-gradient(180deg,var(--marigold),var(--saffron))}
 .btn.wa{color:#04210f;background:var(--wa)}
 .btn.ghost{color:var(--ink);background:rgba(255,255,255,.07);border:1px solid var(--line2)}
+.btn.ig{color:#fff;background:linear-gradient(90deg,#f58529,#dd2a7b 55%,#8134af)}
+.btn:disabled{opacity:.6;cursor:wait}
+.acc{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;background:rgba(61,220,151,.1);border:1px solid rgba(61,220,151,.35);margin:0 0 10px;font-weight:600}
+.acc i{font-style:normal;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--mint);color:#04210f;font-size:14px}
+.err{color:#ffb4a8;font-size:14.5px;margin:8px 0 0}
+.err a{color:#fff}
 .cap{white-space:pre-wrap;background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14.5px;max-height:220px;overflow:auto;margin:6px 0 10px}
 h2{font:700 21px/1.2 var(--display);margin:0 0 8px}
 .mute{color:var(--mute);font-size:14px}
@@ -56,7 +62,7 @@ h2{font:700 21px/1.2 var(--display);margin:0 0 8px}
 <header class="top"><a class="brand" href="https://arga.co.in/"><span class="mark">A</span><b>Arga</b></a><span class="mute" id="biz"></span></header>
 <main>
 <h1 id="title">Your reel is on its way</h1>
-<p class="lede" id="lede">We'll WhatsApp you the moment it's ready. You can close this page.</p>
+<p class="lede" id="lede">We'll email you and message you on WhatsApp the moment it's ready. You can close this page.</p>
 
 <section class="card hide" id="ready">
   <div class="player">
@@ -81,6 +87,15 @@ h2{font:700 21px/1.2 var(--display);margin:0 0 8px}
   <ol class="track" id="track"></ol>
   <div class="bar" id="busy"><i></i></div>
   <p class="mute" id="note" style="margin:12px 0 0"></p>
+</section>
+
+<section class="card hide" id="post">
+  <h2 id="postH">Let Arga post it for you</h2>
+  <p class="mute" id="postP" style="margin:0 0 14px">Connect your Instagram once, about 30 seconds. On Autopilot, Arga posts your reels at the best time, and you approve every reel before it goes out.</p>
+  <div id="accs"></div>
+  <button class="btn ig" id="connIG">Connect Instagram</button>
+  <p class="mute" style="margin:2px 0 0;font-size:13px" id="postN">You'll see Instagram's own screen. We never see your password.</p>
+  <p class="err hide" id="postE"></p>
 </section>
 
 <section class="card hide" id="nf"><h2>We can't find this trial</h2><p class="mute">The link may be incomplete. <a href="trial.html">Start a free trial</a> or WhatsApp +91 62039 25894.</p></section>
@@ -108,6 +123,7 @@ function paint(o){
     li.querySelector('small').textContent = sub; ol.append(li);
   });
   $('#busy').classList.toggle('hide', !['queued','editing','checking','review'].includes(o.status));
+  paintSocial(o.social || []);
   if (o.status === 'failed') { $('#title').textContent = 'We hit a problem'; $('#lede').textContent = "Something went wrong while editing. Arga will message you on WhatsApp and fix it."; }
   if (o.status === 'ready') {
     $('#title').textContent = 'Your reel is ready 🎬'; $('#lede').textContent = 'Made for ' + o.business + '. Post it as it is, or tell us what to change on WhatsApp.';
@@ -126,6 +142,36 @@ async function tick(){
     paint(await r.json());
   } catch(e) {}
 }
+function paintSocial(list){
+  $('#post').classList.remove('hide');
+  const box = $('#accs'); box.innerHTML = '';
+  const ig = list.filter(a => a.platform === 'instagram');
+  for (const a of list) {
+    const d = document.createElement('div'); d.className = 'acc';
+    d.innerHTML = '<i>✓</i><span></span>';
+    d.querySelector('span').textContent = (a.platform === 'instagram' ? 'Instagram' : a.platform === 'youtube' ? 'YouTube' : a.platform) + ' connected' + (a.username ? ': @' + a.username : '');
+    box.append(d);
+  }
+  if (ig.length) {
+    $('#postH').textContent = 'Instagram connected';
+    $('#postP').textContent = 'On Autopilot, Arga posts your reels here at the best time. You approve every reel before it goes out.';
+    $('#connIG').classList.add('hide'); $('#postN').classList.add('hide');
+  }
+}
+async function connect(any){
+  const b = $('#connIG'), e = $('#postE'); b.disabled = true; b.textContent = 'Opening Instagram…'; e.classList.add('hide');
+  try {
+    const r = await fetch(API + '/api/trial/connect', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({token, platform:'instagram', any:!!any})});
+    const j = await r.json().catch(() => ({}));
+    if (j.url) { location.href = j.url; return }
+    if (j.already) { paintSocial(j.accounts || []); return }
+    e.textContent = (j.error || "Instagram didn't open. Please try again.") + ' ';
+    if (j.wa) { const a = document.createElement('a'); a.href = j.wa; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Get help on WhatsApp'; e.append(a) }
+    e.classList.remove('hide');
+  } catch(err) { e.textContent = 'No internet? Please try again.'; e.classList.remove('hide') }
+  b.disabled = false; b.textContent = 'Connect Instagram';
+}
+$('#connIG').addEventListener('click', () => connect(false));
 $('#copy').addEventListener('click', async () => {
   try { await navigator.clipboard.writeText($('#cap').textContent); $('#copy').textContent = 'Copied ✓' } catch(e) { $('#copy').textContent = 'Select the text above to copy' }
   setTimeout(() => $('#copy').textContent = 'Copy caption', 2500);

@@ -99,6 +99,7 @@ input:focus,textarea:focus{outline:2px solid var(--saffron);outline-offset:1px;b
       <div><label for="city">City</label><input id="city" autocomplete="address-level2"></div>
       <div><label for="ig">Instagram <small>(optional)</small></label><input id="ig" placeholder="@yourbusiness" autocapitalize="off"></div>
     </div>
+    <label for="phone">WhatsApp number <small>(we verify it next)</small></label><input id="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="98765 43210" required>
     <label for="email">Email <small>(we send a code here)</small></label><input id="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" required>
     <div class="hp" aria-hidden="true"><label>Website<input id="website" tabindex="-1" autocomplete="off"></label></div>
     <p class="err" id="e1"></p>
@@ -219,7 +220,7 @@ function startPoll(){
 }
 $('#f1').addEventListener('submit', async ev => {
   ev.preventDefault(); $('#e1').textContent = '';
-  const body = {name:$('#name').value, business:$('#business').value, city:$('#city').value, ig:$('#ig').value, email:$('#email').value, website:$('#website').value};
+  const body = {name:$('#name').value, business:$('#business').value, city:$('#city').value, ig:$('#ig').value, email:$('#email').value, phone:$('#phone').value, website:$('#website').value};
   if (!body.name.trim() || !body.business.trim()) return $('#e1').textContent = 'Please add your name and your business name.';
   if (!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(body.email.trim())) return $('#e1').textContent = 'Please check your email address.';
   const b = $('#b1'); busy(b, true);

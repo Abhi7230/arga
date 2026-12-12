@@ -55,7 +55,18 @@ video{width:100%;aspect-ratio:9/16;border-radius:16px;background:#000;border:1px
 h2{font:700 21px/1.2 var(--display);margin:0 0 8px}
 .mute{color:var(--mute);font-size:14px}
 .hide{display:none!important}
-@media(prefers-reduced-motion:reduce){.track li.now .dot,.bar i{animation:none}}
+textarea{width:100%;font:15px/1.5 var(--body);color:var(--ink);background:rgba(0,0,0,.35);border:1px solid var(--line2);border-radius:12px;padding:12px 14px;margin:6px 0 10px;resize:vertical;min-height:52px}
+textarea:focus{outline:2px solid var(--saffron);outline-offset:1px}
+textarea::placeholder{color:var(--mute)}
+.okmsg{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:rgba(61,220,151,.1);border:1px solid rgba(61,220,151,.35);margin:0 0 10px;font-weight:600}
+.okmsg i{font-style:normal;flex:0 0 24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--mint);color:#04210f;font-size:14px}
+.wait{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:12px;background:rgba(255,157,60,.1);border:1px solid rgba(255,157,60,.35);margin:0 0 10px;font-weight:600}
+.spin{flex:0 0 20px;height:20px;border-radius:50%;border:3px solid rgba(255,198,92,.25);border-top-color:var(--marigold);animation:rot .9s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:480px){.row{grid-template-columns:1fr}}
+.quote{border-left:3px solid var(--saffron);padding:4px 0 4px 12px;margin:0 0 14px;color:var(--ink);white-space:pre-wrap}
+@media(prefers-reduced-motion:reduce){.track li.now .dot,.bar i,.spin{animation:none}}
 </style>
 </head>
 <body>
@@ -63,6 +74,7 @@ h2{font:700 21px/1.2 var(--display);margin:0 0 8px}
 <main>
 <h1 id="title">Your reel is on its way</h1>
 <p class="lede" id="lede">We'll email you and message you on WhatsApp the moment it's ready. You can close this page.</p>
+<p class="quote hide" id="asked"></p>
 
 <section class="card hide" id="ready">
   <div class="player">
@@ -70,15 +82,9 @@ h2{font:700 21px/1.2 var(--display);margin:0 0 8px}
     <div>
       <h2>Your reel is ready</h2>
       <a class="btn primary" id="dl" href="#">Download the reel</a>
-      <p class="mute" style="margin:6px 0 0">Caption to post with it:</p>
-      <div class="cap" id="cap"></div>
+      <label class="mute" for="cap" style="display:block;margin:6px 0 0">Caption. Change it if you like:</label>
+      <textarea id="cap" rows="7" maxlength="2200"></textarea>
       <button class="btn ghost" id="copy">Copy caption</button>
-      <div class="card" style="margin:12px 0 0;padding:16px">
-        <h2 style="font-size:18px">Want reels like this every week?</h2>
-        <p class="mute" style="margin:0 0 12px">Arga Autopilot makes your reels and posts them for you. You just send clips on WhatsApp.</p>
-        <a class="btn wa" href="https://wa.me/916203925894?text=Hi%20Arga%2C%20I%20loved%20my%20free%20reel.%20I%27d%20like%20more." target="_blank" rel="noopener">Get more reels on WhatsApp</a>
-        <a class="btn ghost" href="https://arga.co.in/#pricing">See plans</a>
-      </div>
     </div>
   </div>
 </section>
@@ -95,7 +101,44 @@ h2{font:700 21px/1.2 var(--display);margin:0 0 8px}
   <div id="accs"></div>
   <button class="btn ig" id="connIG">Connect Instagram</button>
   <p class="mute" style="margin:2px 0 0;font-size:13px" id="postN">Instagram opens its own login screen, so keep your Instagram password handy (or tap "Forgot password?" there to get a login code). We never see your password.</p>
+  <div id="postBox" class="hide">
+    <button class="btn ig" id="postGo">Post to Instagram now</button>
+    <div id="postSure" class="hide">
+      <p style="margin:0 0 12px" id="postQ"></p>
+      <div class="row"><button class="btn ig" id="postYes">Yes, post it</button><button class="btn ghost" id="postNo">Not yet</button></div>
+    </div>
+    <div class="wait hide" id="postW"><span class="spin"></span><span id="postWT"></span></div>
+    <div class="okmsg hide" id="postOK"><i>✓</i><span id="postOKT"></span></div>
+    <a class="btn ghost hide" id="postLink" href="#" target="_blank" rel="noopener">See it on Instagram</a>
+  </div>
   <p class="err hide" id="postE"></p>
+</section>
+
+<section class="card hide" id="change">
+  <h2>Want something changed?</h2>
+  <p class="mute" id="chP" style="margin:0 0 6px">One change is free. Tell us what to fix: the text, the music, the order, anything.</p>
+  <div id="chForm">
+    <textarea id="chT" rows="3" maxlength="1000" placeholder="Example: make the text bigger and use a calmer song"></textarea>
+    <button class="btn ghost" id="chGo">Send change request</button>
+  </div>
+  <p class="err hide" id="chE"></p>
+</section>
+
+<section class="card hide" id="more">
+  <h2>Want reels like this every week?</h2>
+  <p class="mute" style="margin:0 0 12px">Arga Autopilot makes your reels and posts them for you. You just send photos and videos.</p>
+  <button class="btn primary" id="apGo">Yes, tell me more</button>
+  <div class="okmsg hide" id="apOK"><i>✓</i><span>Got it. We'll email you the details today.</span></div>
+  <a class="btn ghost" href="https://arga.co.in/#pricing">See plans</a>
+</section>
+
+<section class="card hide" id="talk">
+  <h2>Any question?</h2>
+  <textarea id="msgT" rows="2" maxlength="1500" placeholder="Write to us here. We reply on your email."></textarea>
+  <button class="btn ghost" id="msgGo">Send message</button>
+  <div class="okmsg hide" id="msgOK"><i>✓</i><span>Sent. We'll reply on your email soon.</span></div>
+  <p class="err hide" id="msgE"></p>
+  <a class="mute" href="https://wa.me/916203925894?text=Hi%20Arga%2C%20I%20have%20a%20question%20about%20my%20free%20reel." target="_blank" rel="noopener">Or chat with us on WhatsApp</a>
 </section>
 
 <section class="card hide" id="nf"><h2>We can't find this trial</h2><p class="mute">The link may be incomplete. <a href="trial.html">Start a free trial</a> or WhatsApp +91 62039 25894.</p></section>
@@ -104,71 +147,137 @@ h2{font:700 21px/1.2 var(--display);margin:0 0 8px}
 {
 const API = location.hostname.endsWith('sslip.io') || location.hostname === 'localhost' ? '' : 'https://arga.44-206-51-24.sslip.io';
 const $ = s => document.querySelector(s);
+const show = (s, on = true) => $(s).classList.toggle('hide', !on);
 const token = new URLSearchParams(location.search).get('o') || '';
 const STEPS = [['received','Files received','Your photos and videos reached Arga'],['queued','In the queue','Waiting for an editing slot'],
   ['editing','Editing your reel','Picking the best moments, cutting, text, music'],['checking','Final check','Sound, text and every frame checked'],['ready','Ready','Watch, download and post']];
 const ORDER = {queued:1, editing:2, checking:3, review:3, ready:4, failed:2};
-let timer = null, shown = false;
+let last = null, shownFor = '', capTouched = false, igTab = null, lastTick = 0, gone = false;
+const hasIG = o => (o.social || []).some(a => a.platform === 'instagram');
+const igName = o => ((o.social || []).find(a => a.platform === 'instagram') || {}).username || '';
+const posting = o => o.post && (o.post.state === 'posting' || o.post.state === 'sent');
+async function send(act, body){
+  try {
+    const r = await fetch(API + '/api/trial/' + act, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({token, ...body})});
+    const j = await r.json().catch(() => ({}));
+    return {ok: r.ok, ...j};
+  } catch(e) { return {ok:false, error:'No internet? Please try again.'} }
+}
+function fail(sel, j){ const e = $(sel); e.textContent = j.error || 'That did not work. Please try again.'; show(sel) }
+
 function paint(o){
+  last = o;
   $('#biz').textContent = o.business || '';
   if (o.status === 'verify' || o.status === 'brief') { location.href = 'trial.html?o=' + encodeURIComponent(token); return }
+  const ready = o.status === 'ready';
   const at = ORDER[o.status] ?? 0, ol = $('#track'); ol.innerHTML = '';
   STEPS.forEach(([k, b, s], i) => {
-    const li = document.createElement('li'); li.className = i < at || o.status === 'ready' ? 'done' : i === at ? 'now' : '';
+    const li = document.createElement('li'); li.className = i < at || ready ? 'done' : i === at ? 'now' : '';
     li.innerHTML = '<span class="dot"></span><span><b></b><small></small></span>';
     li.querySelector('.dot').textContent = li.className === 'done' ? '✓' : String(i + 1);
-    li.querySelector('b').textContent = b;
-    let sub = s; if (i === at && o.note && o.status !== 'ready') sub = o.note;
+    li.querySelector('b').textContent = o.changing && k === 'editing' ? 'Making your change' : b;
+    let sub = s; if (i === at && o.note && !ready) sub = o.note;
     if (k === 'queued' && o.status === 'queued' && o.queue_ahead) sub = o.queue_ahead + (o.queue_ahead === 1 ? ' reel' : ' reels') + ' ahead of yours';
     li.querySelector('small').textContent = sub; ol.append(li);
   });
-  $('#busy').classList.toggle('hide', !['queued','editing','checking','review'].includes(o.status));
-  paintSocial(o.social || []);
-  if (o.status === 'failed') { $('#title').textContent = 'We hit a problem'; $('#lede').textContent = "Something went wrong while editing. Arga will message you on WhatsApp and fix it."; }
-  if (o.status === 'ready') {
-    $('#title').textContent = 'Your reel is ready 🎬'; $('#lede').textContent = 'Made for ' + o.business + '. Post it as it is, or tell us what to change on WhatsApp.';
-    $('#progress').classList.add('hide'); $('#ready').classList.remove('hide');
-    if (!shown) { shown = true; $('#vid').poster = API + o.poster; $('#vid').src = API + o.video; $('#dl').href = API + o.download; $('#cap').textContent = o.caption || '' }
-    clearInterval(timer);
+  show('#busy', ['queued','editing','checking','review'].includes(o.status));
+  show('#progress', !ready); show('#ready', ready);
+  show('#asked', !!o.changing && !ready); $('#asked').textContent = o.changing ? '“' + o.changing + '”' : '';
+  if (o.status === 'failed') { $('#title').textContent = 'We hit a problem'; $('#lede').textContent = "Something went wrong while editing. We'll email you and fix it. You can also write to us below."; }
+  else if (o.status === 'cancelled') { $('#title').textContent = 'This trial was closed'; $('#lede').textContent = 'Write to us below if you still want your free reel.'; }
+  else if (ready) {
+    $('#title').textContent = 'Your reel is ready 🎬';
+    $('#lede').textContent = 'Made for ' + o.business + '. Watch it, then post it to Instagram or ask for a change, all on this page.';
+    const ver = o.updated || '';
+    if (shownFor !== ver) {                              // first time, or a new version after a change
+      shownFor = ver; const v = '&v=' + encodeURIComponent(ver);
+      $('#vid').poster = API + o.poster + v; $('#vid').src = API + o.video + v; $('#dl').href = API + o.download;
+      if (!capTouched) $('#cap').value = o.caption || '';
+    }
+  } else if (o.changing) {
+    $('#title').textContent = "We're making your change";
+    $('#lede').textContent = "We'll email you and message you on WhatsApp when the new version is ready. You asked for:";
   } else {
-    $('#note').textContent = o.submitted ? 'Sent ' + new Date(o.submitted).toLocaleString([], {day:'numeric', month:'short', hour:'numeric', minute:'2-digit'}) + '. Most reels are ready within 24 hours.' : '';
+    $('#title').textContent = 'Your reel is on its way';
+    $('#lede').textContent = "We'll email you and message you on WhatsApp the moment it's ready. You can close this page.";
   }
+  if (!ready) $('#note').textContent = o.submitted ? (o.changing ? 'Change asked ' : 'Sent ') + new Date(o.submitted).toLocaleString([], {day:'numeric', month:'short', hour:'numeric', minute:'2-digit'}) + (o.changing ? '. Changes are usually done within a few hours.' : '. Most reels are ready within 24 hours.') : '';
+  paintSocial(o);
+  // one free change, asked right here
+  const posted = o.post && ['posting','sent','published'].includes(o.post.state);
+  show('#change', ready && !posted);
+  if (ready) {
+    const left = o.revs_left > 0;
+    show('#chForm', left);
+    $('#chP').textContent = left ? 'One change is free. Tell us what to fix: the text, the music, the order, anything.' : "You've used your free change. Want more? Write to us below.";
+  }
+  show('#more', ready); show('#talk', o.status !== 'verify');
 }
-async function tick(){
-  if (!token) { $('#nf').classList.remove('hide'); $('#progress').classList.add('hide'); return }
-  try {
-    const r = await fetch(API + '/api/trial/order?t=' + encodeURIComponent(token));
-    if (r.status === 404) { $('#nf').classList.remove('hide'); $('#progress').classList.add('hide'); clearInterval(timer); return }
-    paint(await r.json());
-  } catch(e) {}
-}
-function paintSocial(list){
-  $('#post').classList.remove('hide');
-  const box = $('#accs'); box.innerHTML = '';
-  const ig = list.filter(a => a.platform === 'instagram');
+
+function paintSocial(o){
+  const list = o.social || [], ready = o.status === 'ready', ig = hasIG(o), box = $('#accs');
+  show('#post'); box.innerHTML = '';
   for (const a of list) {
     const d = document.createElement('div'); d.className = 'acc';
     d.innerHTML = '<i>✓</i><span></span>';
     d.querySelector('span').textContent = (a.platform === 'instagram' ? 'Instagram' : a.platform === 'youtube' ? 'YouTube' : a.platform) + ' connected' + (a.username ? ': @' + a.username : '');
     box.append(d);
   }
-  if (ig.length) {
+  show('#connIG', !ig); show('#postN', !ig);
+  if (ig) igTab = null;
+  if (ready) {
+    $('#postH').textContent = 'Post it to Instagram';
+    $('#postP').textContent = ig ? 'One tap and this reel goes on your Instagram with the caption above.' : 'Connect your Instagram once, about 30 seconds. Then post this reel from here with one tap.';
+  } else if (ig) {
     $('#postH').textContent = 'Instagram connected';
-    $('#postP').textContent = 'On Autopilot, Arga posts your reels here at the best time. You approve every reel before it goes out.';
-    $('#connIG').classList.add('hide'); $('#postN').classList.add('hide');
+    $('#postP').textContent = 'When your reel is ready, you can post it from this page with one tap.';
+  } else {
+    $('#postH').textContent = 'Get ready to post';
+    $('#postP').textContent = 'Connect your Instagram now, about 30 seconds. When your reel is ready, you post it from this page with one tap.';
   }
+  // the post itself
+  const p = o.post, st = p ? p.state : '';
+  show('#postBox', ready && ig);
+  if (!(ready && ig)) return;
+  const u = (p && p.username) || igName(o), sure = !$('#postSure').classList.contains('hide');
+  show('#postGo', (!st || st === 'failed') && !sure);
+  $('#postGo').textContent = st === 'failed' ? 'Try posting again' : 'Post to Instagram now';
+  show('#postW', st === 'posting' || st === 'sent');
+  $('#postWT').textContent = st === 'posting' ? 'Sending your reel to Instagram…' : 'Instagram is processing your reel. This takes about a minute.';
+  show('#postOK', st === 'published');
+  $('#postOKT').textContent = 'Posted to Instagram' + (u ? ' @' + u : '') + '. Nice one!';
+  show('#postLink', st === 'published'); $('#postLink').href = (p && p.url) || (u ? 'https://www.instagram.com/' + encodeURIComponent(u) + '/reels/' : '#');
+  if (st === 'failed') { $('#postE').textContent = p.error || 'The post did not go through. Please try again.'; show('#postE') }
+  else if (st) show('#postE', false);
+  if (st === 'published') $('#postP').textContent = 'Your reel is live.';
 }
+
+async function tick(){
+  if (!token) { show('#nf'); show('#progress', false); gone = true; return }
+  lastTick = Date.now();
+  try {
+    const r = await fetch(API + '/api/trial/order?t=' + encodeURIComponent(token));
+    if (r.status === 404) { show('#nf'); show('#progress', false); gone = true; return }
+    paint(await r.json());
+  } catch(e) {}
+}
+// fast while something is happening, slow once the reel just sits there ready
+setInterval(() => {
+  if (gone || document.hidden) return;
+  const o = last, busy = !o || o.status !== 'ready' || posting(o) || igTab;
+  if (Date.now() - lastTick >= (busy ? 5000 : 30000)) tick();
+}, 1000);
+
 // Instagram opens in a NEW tab and this page stays behind it: if the customer taps Cancel there,
 // Instagram may drop them on its own settings page (seen 12 Dec on a re-connect), and they come back here.
-let igTab = null;
 async function recheck(){
   try {
     const r = await fetch(API + '/api/trial/social?t=' + encodeURIComponent(token));
-    if (r.ok) { const j = await r.json(), list = j.accounts || []; paintSocial(list); if (list.some(a => a.platform === 'instagram')) igTab = null }
+    if (r.ok) { const j = await r.json(); if (last) { last.social = j.accounts || []; paintSocial(last) } }
   } catch(e) {}
 }
-document.addEventListener('visibilitychange', () => { if (!document.hidden && igTab) { recheck(); tick() } });
-setInterval(() => { if (igTab) recheck() }, 8000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { if (igTab) recheck(); tick() } });
+setInterval(() => { if (igTab && !document.hidden) recheck() }, 8000);
 async function connect(any){
   const b = $('#connIG'), e = $('#postE'); b.disabled = true; b.textContent = 'Opening Instagram…'; e.classList.add('hide');
   let w = null; try { w = window.open('', '_blank') } catch(x) {}   // open now, inside the tap, so it isn't blocked
@@ -184,7 +293,7 @@ async function connect(any){
       location.href = j.url; return;                       // no new tab allowed (some in-app browsers): same tab
     }
     if (w && !w.closed) w.close();
-    if (j.already) { paintSocial(j.accounts || []); return }
+    if (j.already) { if (last) { last.social = j.accounts || []; paintSocial(last) } b.disabled = false; b.textContent = 'Connect Instagram'; return }
     e.textContent = (j.error || "Instagram didn't open. Please try again.") + ' ';
     if (j.wa) { const a = document.createElement('a'); a.href = j.wa; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Get help on WhatsApp'; e.append(a) }
     e.classList.remove('hide');
@@ -192,11 +301,56 @@ async function connect(any){
   b.disabled = false; b.textContent = 'Connect Instagram';
 }
 $('#connIG').addEventListener('click', () => connect(false));
+
+// post to Instagram: ask once, then go
+$('#postGo').addEventListener('click', () => {
+  const u = igName(last || {});
+  $('#postQ').textContent = 'This posts the reel to Instagram' + (u ? ' @' + u : '') + ' right now, with the caption above. OK?';
+  show('#postSure'); show('#postGo', false); show('#postE', false);
+});
+$('#postNo').addEventListener('click', () => { show('#postSure', false); show('#postGo') });
+$('#postYes').addEventListener('click', async () => {
+  const b = $('#postYes'); b.disabled = true; b.textContent = 'Posting…';
+  const j = await send('post', {caption: $('#cap').value});
+  b.disabled = false; b.textContent = 'Yes, post it'; show('#postSure', false);
+  if (j.post && last) { last.post = j.post; paintSocial(last) }
+  if (!j.ok && !j.post) { show('#postGo'); fail('#postE', j) }
+  tick();
+});
+
+// one free change
+$('#chGo').addEventListener('click', async () => {
+  const b = $('#chGo'), t = $('#chT').value.trim(); show('#chE', false);
+  if (t.length < 5) { fail('#chE', {error:'Please write what you want changed.'}); return }
+  b.disabled = true; b.textContent = 'Sending…';
+  const j = await send('revise', {note: t});
+  b.disabled = false; b.textContent = 'Send change request';
+  if (!j.ok) { fail('#chE', j); if (j.used) tick(); return }
+  $('#chT').value = ''; capTouched = false; $('#vid').pause(); window.scrollTo({top:0, behavior:'smooth'}); tick();
+});
+
+// Autopilot interest and questions, without leaving the page
+$('#apGo').addEventListener('click', async () => {
+  const b = $('#apGo'); b.disabled = true; b.textContent = 'Sending…';
+  const j = await send('message', {kind:'autopilot', text:''});
+  b.disabled = false; b.textContent = 'Yes, tell me more';
+  if (j.ok) { show('#apGo', false); show('#apOK') } else alert(j.error || 'Please try again.');
+});
+$('#msgGo').addEventListener('click', async () => {
+  const b = $('#msgGo'), t = $('#msgT').value.trim(); show('#msgE', false); show('#msgOK', false);
+  if (t.length < 2) { fail('#msgE', {error:'Please write your message.'}); return }
+  b.disabled = true; b.textContent = 'Sending…';
+  const j = await send('message', {kind:'question', text:t});
+  b.disabled = false; b.textContent = 'Send message';
+  if (j.ok) { $('#msgT').value = ''; show('#msgOK') } else fail('#msgE', j);
+});
+
+$('#cap').addEventListener('input', () => { capTouched = true });
 $('#copy').addEventListener('click', async () => {
-  try { await navigator.clipboard.writeText($('#cap').textContent); $('#copy').textContent = 'Copied ✓' } catch(e) { $('#copy').textContent = 'Select the text above to copy' }
+  try { await navigator.clipboard.writeText($('#cap').value); $('#copy').textContent = 'Copied ✓' } catch(e) { $('#cap').select(); $('#copy').textContent = 'Press copy on your keyboard' }
   setTimeout(() => $('#copy').textContent = 'Copy caption', 2500);
 });
-tick(); timer = setInterval(tick, 5000);
+tick();
 }
 </script>
 </body>

@@ -158,17 +158,37 @@ function paintSocial(list){
     $('#connIG').classList.add('hide'); $('#postN').classList.add('hide');
   }
 }
+// Instagram opens in a NEW tab and this page stays behind it: if the customer taps Cancel there,
+// Instagram may drop them on its own settings page (seen 12 Dec on a re-connect), and they come back here.
+let igTab = null;
+async function recheck(){
+  try {
+    const r = await fetch(API + '/api/trial/social?t=' + encodeURIComponent(token));
+    if (r.ok) { const j = await r.json(), list = j.accounts || []; paintSocial(list); if (list.some(a => a.platform === 'instagram')) igTab = null }
+  } catch(e) {}
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden && igTab) { recheck(); tick() } });
+setInterval(() => { if (igTab) recheck() }, 8000);
 async function connect(any){
   const b = $('#connIG'), e = $('#postE'); b.disabled = true; b.textContent = 'Opening Instagram…'; e.classList.add('hide');
+  let w = null; try { w = window.open('', '_blank') } catch(x) {}   // open now, inside the tap, so it isn't blocked
   try {
     const r = await fetch(API + '/api/trial/connect', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({token, platform:'instagram', any:!!any})});
     const j = await r.json().catch(() => ({}));
-    if (j.url) { location.href = j.url; return }
+    if (j.url) {
+      if (w && !w.closed) {
+        w.location.href = j.url; igTab = w;
+        $('#postN').textContent = 'Instagram opened in a new tab. Done, or tapped Cancel there? Just come back to this tab.';
+        b.disabled = false; b.textContent = 'Open Instagram again'; return;
+      }
+      location.href = j.url; return;                       // no new tab allowed (some in-app browsers): same tab
+    }
+    if (w && !w.closed) w.close();
     if (j.already) { paintSocial(j.accounts || []); return }
     e.textContent = (j.error || "Instagram didn't open. Please try again.") + ' ';
     if (j.wa) { const a = document.createElement('a'); a.href = j.wa; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Get help on WhatsApp'; e.append(a) }
     e.classList.remove('hide');
-  } catch(err) { e.textContent = 'No internet? Please try again.'; e.classList.remove('hide') }
+  } catch(err) { if (w && !w.closed) w.close(); e.textContent = 'No internet? Please try again.'; e.classList.remove('hide') }
   b.disabled = false; b.textContent = 'Connect Instagram';
 }
 $('#connIG').addEventListener('click', () => connect(false));

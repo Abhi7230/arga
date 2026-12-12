@@ -129,7 +129,12 @@ async function run(){
     steps(['Open Instagram and go to your profile.', 'Tap ☰ (top right), then "Account type and tools".', 'Tap "Switch to professional account" and pick Business.', 'Come back here and tap Try again.']);
     show('#again'); show('#help');
   } else if (err === 'account_mismatch') {
-    state('err', '!', 'A different account is logged in', (m || 'Instagram is logged in to another account than the one you gave us.') + ' Switch to the right account in Instagram and tap Try again, or connect the logged-in account instead.');
+    // Zernio's own text is written for developers ("Have the user sign in to..."), so say it in our words
+    const mm = m.match(/authorized @([\w.]+),\s*not @([\w.]+)/i), got = mm ? clean(mm[1]) : '', want = mm ? clean(mm[2]) : '';
+    state('err', '!', 'A different account is logged in', got && want
+      ? P + ' is logged in as @' + got + ', but you gave us @' + want + ', so nothing was connected. Switch to @' + want + ' in ' + P + ' and tap Try again, or connect @' + got + ' instead.'
+      : P + ' is logged in to a different account than the one you gave us, so nothing was connected. Switch accounts in ' + P + ' and tap Try again, or connect the logged-in account instead.');
+    if (got) $('#other').textContent = 'Connect @' + got + ' instead';
     show('#again'); show('#other'); show('#help');
   } else if (['account_limit_exceeded','payment_required','platform_account_limit','profile_limit_exceeded'].includes(err)) {
     state('err', '!', "We'll finish this for you", "Auto-posting spots are full right now. We've been told and will connect you on WhatsApp.");

@@ -111,7 +111,7 @@ async function run(){
     const got = (list || []).find(a => a.platform === plat && (!want || clean(a.username).toLowerCase() === want.toLowerCase())) || (list || []).find(a => a.platform === plat);
     if (got || (list === null && want)) {
       const u = clean(got ? got.username : want);
-      state('', '✓', P + ' connected', (u ? '@' + u + ' is' : 'Your account is') + ' connected to Arga. On Autopilot, Arga posts your reels there at the best time, and you approve every reel before it goes out.');
+      state('', '✓', P + ' connected', (u ? '@' + u + ' is' : 'Your account is') + ' connected to Arga. ' + (plat === 'instagram' ? 'Go back to your reel and post it with one tap. Nothing goes on your Instagram unless you tap Post.' : 'On Autopilot, Arga posts your reels there at the best time, and you approve every reel before it goes out.'));
       show('#back'); return;
     }
     state('err', '!', 'Almost there', P + " said yes, but we can't see the account yet. Tap Try again, or message us and we'll finish it.");

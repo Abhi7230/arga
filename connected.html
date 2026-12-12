@@ -59,6 +59,7 @@ const API = location.hostname.endsWith('sslip.io') || location.hostname === 'loc
 const $ = s => document.querySelector(s);
 const q = new URLSearchParams(location.search);
 const token = q.get('o') || '';
+if (q.has('connect_token')) { const k = new URLSearchParams(q); k.delete('connect_token'); history.replaceState(null, '', location.pathname + '?' + k.toString()) }
 const NAMES = {instagram:'Instagram', youtube:'YouTube', facebook:'Facebook'};
 const plat = q.get('connected') || q.get('platform') || 'instagram', P = NAMES[plat] || 'Instagram';
 const clean = s => (s || '').replace(/[^\w.\-]/g, '').slice(0, 40);

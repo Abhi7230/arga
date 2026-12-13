@@ -81,10 +81,10 @@ input:focus,textarea:focus{outline:2px solid var(--saffron);outline-offset:1px;b
 </style>
 </head>
 <body>
-<header class="top"><a class="brand" href="https://arga.co.in/"><span class="mark">A</span><b>Arga</b></a><small>One free reel per business</small></header>
+<header class="top"><a class="brand" href="https://arga.co.in/"><span class="mark">A</span><b>Arga</b></a><small id="topNote">One free reel per business</small></header>
 <main>
-<h1>Your first reel, <em>free</em>.</h1>
-<p class="lede">Send your photos or videos, tell us how you want it, and get back a finished reel with a caption, usually within 24 hours.</p>
+<h1 id="h1">Your first reel, <em>free</em>.</h1>
+<p class="lede" id="lede">Send your photos or videos, tell us how you want it, and get back a finished reel with a caption, usually within 24 hours.</p>
 <div class="steps" id="steps"><span data-s="1">1 · Details</span><span data-s="2">2 · Verify</span><span data-s="3">3 · Your reel</span><span data-s="4">4 · Upload</span></div>
 
 <section class="card" id="s1">
@@ -195,6 +195,8 @@ async function load(){
   if (['queued','editing','checking','review','ready','failed'].includes(st)) { location.href = 'status.html?o=' + encodeURIComponent(token); return }
   if (st === 'verify') { paintVerify(); show(2); startPoll(); return }
   if (st === 'brief') {
+    if (order.paid) paintPaid();
+    if (order.paid && !order.brief && order.brief_prefill) { brief = {...order.brief_prefill}; fillBrief() }
     if (order.brief) {
       brief = order.brief; fillBrief();
       uploads = (order.files || []).filter(f => f.done).map(f => ({idx:f.idx, file:{name:f.name, size:f.size}, sent:f.size, state:'done'}));
@@ -202,6 +204,17 @@ async function load(){
       paintFiles(); show(4)
     } else { show(3) }
   }
+}
+// a paying customer's next reel: no sign-up steps, and it starts in the style of their last reel
+function paintPaid(){
+  const left = (order.plan || {}).left || 0;
+  $('#topNote').textContent = order.business || '';
+  $('#h1').textContent = 'Reel ' + order.reel_no + (order.business ? ' for ' + order.business : '');
+  $('#lede').textContent = 'Tell us how you want this one and upload your photos or videos. ' + (left ? 'You have ' + left + (left === 1 ? ' reel' : ' reels') + ' left, and this one uses 1 when you send it.' : '');
+  document.querySelectorAll('#steps span').forEach(s => { if (+s.dataset.s < 3) s.style.display = 'none'; else s.textContent = (+s.dataset.s - 2) + ' · ' + (s.dataset.s === '3' ? 'Your reel' : 'Upload') });
+  const back = document.createElement('a'); back.className = 'fine'; back.style.display = 'block'; back.style.margin = '14px 0 0';
+  const first = (order.reels || []).find(r => !r.me && r.status !== 'brief');
+  if (first && !$('#backPage')) { back.id = 'backPage'; back.href = 'status.html?o=' + encodeURIComponent(first.token); back.textContent = '← Back to my reels'; $('main').append(back) }
 }
 function paintVerify(){
   $('#maskE').textContent = order.email;

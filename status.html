@@ -65,6 +65,20 @@ textarea::placeholder{color:var(--mute)}
 @keyframes rot{to{transform:rotate(360deg)}}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 @media(max-width:480px){.row{grid-template-columns:1fr}}
+.offer{display:block;width:100%;text-align:left;font:inherit;color:var(--ink);background:rgba(255,255,255,.04);border:1.5px solid var(--line2);border-radius:14px;padding:14px 16px;margin:0 0 10px;cursor:pointer}
+.offer b{display:flex;justify-content:space-between;gap:12px;font-size:17px}
+.offer small{color:var(--dim);font-size:14px}
+.offer.on{border-color:var(--saffron);background:rgba(255,157,60,.1)}
+.payid{display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 10px;font-weight:650;word-break:break-all}
+.payid button{flex:0 0 auto;font:600 14px/1 var(--body);color:var(--ink);background:rgba(255,255,255,.08);border:1px solid var(--line2);border-radius:9px;padding:9px 12px;cursor:pointer}
+input.ref{width:100%;font:15px/1.5 var(--body);color:var(--ink);background:rgba(0,0,0,.35);border:1px solid var(--line2);border-radius:12px;padding:12px 14px;margin:6px 0 10px}
+input.ref::placeholder{color:var(--mute)}
+.left{display:flex;align-items:baseline;gap:10px;margin:0 0 12px}
+.left b{font:800 40px/1 var(--display);color:var(--marigold)}
+.reels{list-style:none;margin:0;padding:0}
+.reels li{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.reels li:first-child{border-top:0}
+.reels a{font-weight:650}
 .quote{border-left:3px solid var(--saffron);padding:4px 0 4px 12px;margin:0 0 14px;color:var(--ink);white-space:pre-wrap}
 @media(prefers-reduced-motion:reduce){.track li.now .dot,.bar i,.spin{animation:none}}
 </style>
@@ -125,11 +139,39 @@ textarea::placeholder{color:var(--mute)}
 </section>
 
 <section class="card hide" id="more">
-  <h2>Want reels like this every week?</h2>
-  <p class="mute" style="margin:0 0 12px">Arga Autopilot makes your reels and posts them for you. You just send photos and videos.</p>
-  <button class="btn primary" id="apGo">Yes, tell me more</button>
-  <div class="okmsg hide" id="apOK"><i>✓</i><span>Got it. We'll email you the details today.</span></div>
-  <a class="btn ghost" href="https://arga.co.in/#pricing">See plans</a>
+  <div id="mHave" class="hide">
+    <h2>Your reels</h2>
+    <div class="left"><b id="mLeft"></b><span id="mLeftT"></span></div>
+    <button class="btn primary" id="nextGo">Make my next reel</button>
+    <p class="mute" id="mUntil" style="margin:0"></p>
+  </div>
+  <div id="mWait" class="hide">
+    <h2>Thanks! We're checking your payment</h2>
+    <div class="wait"><span class="spin"></span><span id="mWaitT"></span></div>
+    <p class="mute" style="margin:0">Your reels unlock as soon as we see it, usually within a few hours. We'll message you on WhatsApp and email. Nothing more to do.</p>
+  </div>
+  <div id="mBuy" class="hide">
+    <h2 id="mBuyH">Want more reels like this?</h2>
+    <p class="mute" id="mBuyP" style="margin:0 0 12px">Same as this one: you send photos or videos, we send back a finished reel with a caption. No auto-debit.</p>
+    <div id="offers"></div>
+    <div id="payBox" class="hide">
+      <a class="btn primary" id="payApp" href="#">Pay in your UPI app</a>
+      <p class="mute" style="margin:0 0 6px">Or pay this UPI ID from any app (GPay, PhonePe, Paytm):</p>
+      <div class="payid"><span id="payVpa"></span><button id="payCopy" type="button">Copy</button></div>
+      <p class="mute" style="margin:0 0 6px">Paid? Tell us here and we unlock your reels:</p>
+      <input class="ref" id="payRef" maxlength="40" placeholder="UPI reference number (optional)" inputmode="numeric" autocomplete="off">
+      <button class="btn ghost" id="payDone">I've paid</button>
+    </div>
+    <button class="btn primary hide" id="askGo">I want this</button>
+    <div class="okmsg hide" id="askOK"><i>✓</i><span>Got it. We'll send you how to pay on WhatsApp and email today.</span></div>
+    <p class="err hide" id="buyE"></p>
+    <a class="mute" href="https://arga.co.in/#pricing" target="_blank" rel="noopener">See all plans</a>
+  </div>
+</section>
+
+<section class="card hide" id="mine">
+  <h2>All your reels</h2>
+  <ul class="reels" id="mineL"></ul>
 </section>
 
 <section class="card hide" id="talk">
@@ -138,7 +180,7 @@ textarea::placeholder{color:var(--mute)}
   <button class="btn ghost" id="msgGo">Send message</button>
   <div class="okmsg hide" id="msgOK"><i>✓</i><span>Sent. We'll reply on your email soon.</span></div>
   <p class="err hide" id="msgE"></p>
-  <a class="mute" href="https://wa.me/916203925894?text=Hi%20Arga%2C%20I%20have%20a%20question%20about%20my%20free%20reel." target="_blank" rel="noopener">Or chat with us on WhatsApp</a>
+  <a class="mute" href="https://wa.me/916203925894?text=Hi%20Arga%2C%20I%20have%20a%20question%20about%20my%20reel." target="_blank" rel="noopener">Or chat with us on WhatsApp</a>
 </section>
 
 <section class="card hide" id="nf"><h2>We can't find this trial</h2><p class="mute">The link may be incomplete. <a href="trial.html">Start a free trial</a> or WhatsApp +91 62039 25894.</p></section>
@@ -152,7 +194,8 @@ const token = new URLSearchParams(location.search).get('o') || '';
 const STEPS = [['received','Files received','Your photos and videos reached Arga'],['queued','In the queue','Waiting for an editing slot'],
   ['editing','Editing your reel','Picking the best moments, cutting, text, music'],['checking','Final check','Sound, text and every frame checked'],['ready','Ready','Watch, download and post']];
 const ORDER = {queued:1, editing:2, checking:3, review:3, ready:4, failed:2};
-let last = null, shownFor = '', capTouched = false, igTab = null, lastTick = 0, gone = false;
+let last = null, shownFor = '', capTouched = false, igTab = null, lastTick = 0, gone = false, pick = '', asked = false;
+const rs = n => '₹' + Number(n).toLocaleString('en-IN');
 const hasIG = o => (o.social || []).some(a => a.platform === 'instagram');
 const igName = o => ((o.social || []).find(a => a.platform === 'instagram') || {}).username || '';
 const posting = o => o.post && (o.post.state === 'posting' || o.post.state === 'sent');
@@ -184,10 +227,10 @@ function paint(o){
   show('#progress', !ready); show('#ready', ready);
   show('#asked', !!o.changing && !ready); $('#asked').textContent = o.changing ? '“' + o.changing + '”' : '';
   if (o.status === 'failed') { $('#title').textContent = 'We hit a problem'; $('#lede').textContent = "Something went wrong while editing. We'll email you and fix it. You can also write to us below."; }
-  else if (o.status === 'cancelled') { $('#title').textContent = 'This trial was closed'; $('#lede').textContent = 'Write to us below if you still want your free reel.'; }
+  else if (o.status === 'cancelled') { $('#title').textContent = o.paid ? 'This reel was closed' : 'This trial was closed'; $('#lede').textContent = o.paid ? 'It did not use up a reel from your pack. Write to us below if this looks wrong.' : 'Write to us below if you still want your free reel.'; }
   else if (ready) {
     $('#title').textContent = 'Your reel is ready 🎬';
-    $('#lede').textContent = 'Made for ' + o.business + '. Watch it, then post it to Instagram or ask for a change, all on this page.';
+    $('#lede').textContent = (o.reel_no > 1 ? 'Reel ' + o.reel_no + ' for ' : 'Made for ') + o.business + '. Watch it, then post it to Instagram or ask for a change, all on this page.';
     const ver = o.updated || '';
     if (shownFor !== ver) {                              // first time, or a new version after a change
       shownFor = ver; const v = '&v=' + encodeURIComponent(ver);
@@ -209,9 +252,58 @@ function paint(o){
   if (ready) {
     const left = o.revs_left > 0;
     show('#chForm', left);
-    $('#chP').textContent = left ? 'One change is free. Tell us what to fix: the text, the music, the order, anything.' : "You've used your free change. Want more? Write to us below.";
+    $('#chP').textContent = left ? (o.paid ? 'Tell us what to fix: the text, the music, the order, anything.' : 'One change is free. Tell us what to fix: the text, the music, the order, anything.')
+      : (o.paid ? "You've used the changes for this reel. Want more? Write to us below." : "You've used your free change. Want more? Write to us below.");
   }
-  show('#more', ready); show('#talk', o.status !== 'verify');
+  paintPlan(o); show('#talk', o.status !== 'verify');
+}
+
+// more reels: what they have left, a payment being checked, or the packs to buy
+function paintPlan(o){
+  const p = o.plan || {}, ready = o.status === 'ready', left = p.left || 0, wait = !!p.pending && !left;
+  show('#more', left > 0 || (o.status !== 'cancelled' && (ready || o.paid || wait)));
+  show('#mHave', left > 0); show('#mWait', wait); show('#mBuy', !left && !wait);
+  if (left > 0) {
+    $('#mLeft').textContent = left; $('#mLeftT').textContent = (left === 1 ? 'reel' : 'reels') + ' left to make';
+    $('#nextGo').textContent = p.draft ? 'Finish my next reel' : 'Make my next reel';
+    $('#mUntil').textContent = p.until ? 'Use them by ' + new Date(p.until).toLocaleDateString([], {day:'numeric', month:'short', year:'numeric'}) + '.' : '';
+  }
+  if (wait) $('#mWaitT').textContent = p.pending.label + ' · ' + rs(p.pending.amount);
+  if (!left && !wait) {
+    $('#mBuyH').textContent = o.paid ? 'Get more reels' : 'Want more reels like this?';
+    const box = $('#offers'), offers = p.offers || [];
+    if (!pick && offers.length) pick = offers[0].plan;
+    if (box.dataset.k !== offers.map(x => x.plan + x.amount).join() + pick) {
+      box.dataset.k = offers.map(x => x.plan + x.amount).join() + pick; box.innerHTML = '';
+      for (const x of offers) {
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'offer' + (x.plan === pick ? ' on' : '');
+        b.innerHTML = '<b><span></span><span></span></b><small></small>';
+        b.querySelector('b span').textContent = x.label; b.querySelector('b span:last-child').textContent = rs(x.amount);
+        b.querySelector('small').textContent = x.blurb || '';
+        b.onclick = () => { pick = x.plan; paintPlan(last) };
+        box.append(b);
+      }
+    }
+    const x = offers.find(y => y.plan === pick), upi = p.upi;
+    show('#payBox', !!(upi && x)); show('#askGo', !upi && !!x && !asked); show('#askOK', !upi && asked);
+    if (upi && x) {
+      $('#payVpa').textContent = upi.vpa;
+      $('#payApp').textContent = 'Pay ' + rs(x.amount) + ' in your UPI app';
+      $('#payApp').href = 'upi://pay?pa=' + encodeURIComponent(upi.vpa) + '&pn=' + encodeURIComponent(upi.name) + '&am=' + x.amount + '.00&cu=INR&tn=' + encodeURIComponent('Arga ' + x.label);
+      show('#payApp', /Android|iPhone|iPad/i.test(navigator.userAgent));
+    }
+  }
+  const list = o.reels || [], ul = $('#mineL'); show('#mine', list.length > 1);
+  if (list.length > 1 && ul.dataset.k !== JSON.stringify(list)) {
+    ul.dataset.k = JSON.stringify(list); ul.innerHTML = '';
+    for (const r of list) {
+      const li = document.createElement('li'), a = document.createElement(r.me ? 'b' : 'a'), s = document.createElement('span');
+      a.textContent = 'Reel ' + r.n + (r.me ? ' (this one)' : '');
+      if (!r.me) a.href = (r.status === 'brief' ? 'trial.html?o=' : 'status.html?o=') + encodeURIComponent(r.token);
+      s.className = 'mute'; s.textContent = r.status === 'brief' ? 'Not sent yet' : r.label;
+      li.append(a, s); ul.append(li);
+    }
+  }
 }
 
 function paintSocial(o){
@@ -330,11 +422,27 @@ $('#chGo').addEventListener('click', async () => {
 });
 
 // Autopilot interest and questions, without leaving the page
-$('#apGo').addEventListener('click', async () => {
-  const b = $('#apGo'); b.disabled = true; b.textContent = 'Sending…';
-  const j = await send('message', {kind:'autopilot', text:''});
-  b.disabled = false; b.textContent = 'Yes, tell me more';
-  if (j.ok) { show('#apGo', false); show('#apOK') } else alert(j.error || 'Please try again.');
+$('#nextGo').addEventListener('click', async () => {
+  const b = $('#nextGo'), t = b.textContent; b.disabled = true; b.textContent = 'Opening…';
+  const j = await send('next', {});
+  if (j.ok && j.token) { location.href = 'trial.html?o=' + encodeURIComponent(j.token); return }
+  b.disabled = false; b.textContent = t; alert(j.error || 'Please try again.'); tick();
+});
+$('#askGo').addEventListener('click', async () => {
+  const b = $('#askGo'); b.disabled = true; b.textContent = 'Sending…'; show('#buyE', false);
+  const j = await send('buy', {plan: pick});
+  b.disabled = false; b.textContent = 'I want this';
+  if (j.ok) { asked = true; paintPlan(last) } else fail('#buyE', j);
+});
+$('#payDone').addEventListener('click', async () => {
+  const b = $('#payDone'); b.disabled = true; b.textContent = 'Sending…'; show('#buyE', false);
+  const j = await send('buy', {plan: pick, paid: true, ref: $('#payRef').value});
+  b.disabled = false; b.textContent = "I've paid";
+  if (j.ok) tick(); else fail('#buyE', j);
+});
+$('#payCopy').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText($('#payVpa').textContent); $('#payCopy').textContent = 'Copied ✓' } catch(e) { $('#payCopy').textContent = 'Press and hold to copy' }
+  setTimeout(() => $('#payCopy').textContent = 'Copy', 2500);
 });
 $('#msgGo').addEventListener('click', async () => {
   const b = $('#msgGo'), t = $('#msgT').value.trim(); show('#msgE', false); show('#msgOK', false);

@@ -80,7 +80,36 @@ input.ref::placeholder{color:var(--mute)}
 .reels li:first-child{border-top:0}
 .reels a{font-weight:650}
 .quote{border-left:3px solid var(--saffron);padding:4px 0 4px 12px;margin:0 0 14px;color:var(--ink);white-space:pre-wrap}
-@media(prefers-reduced-motion:reduce){.track li.now .dot,.bar i,.spin{animation:none}}
+.live{border-color:rgba(255,157,60,.4);background:linear-gradient(180deg,rgba(255,157,60,.1),rgba(255,255,255,.04))}
+.lhead{display:flex;align-items:center;gap:10px;margin:0 0 12px}
+.lhead b{font:700 19px/1.2 var(--display);flex:1}
+.eta{color:var(--marigold);font-weight:650;font-size:14.5px;text-align:right}
+.ldot{flex:0 0 10px;width:10px;height:10px;border-radius:50%;background:var(--ember);animation:pulse 1.8s infinite}
+.pbar{height:10px;border-radius:10px;background:rgba(255,255,255,.08);overflow:hidden}
+.pbar i{display:block;height:100%;width:0;border-radius:10px;background:linear-gradient(90deg,var(--saffron),var(--marigold));transition:width 1s linear}
+.pmeta{display:flex;justify-content:space-between;gap:12px;margin:6px 0 16px;color:var(--mute);font-size:13.5px}
+.pmeta b{color:var(--ink)}
+.lgrid{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
+.lgrid.has{grid-template-columns:minmax(0,108px) 1fr}
+@media(min-width:641px){.lgrid.has{grid-template-columns:minmax(0,156px) 1fr;gap:20px}}
+.peek{margin:0}
+.peek img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:12px;border:1px solid var(--line2);background:#000;display:block}
+.peek figcaption{font-size:12.5px;color:var(--mute);margin-top:6px;text-align:center;line-height:1.3}
+.feed{list-style:none;margin:0;padding:0}
+.feed li{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:9px 0;border-top:1px solid var(--line)}
+.feed li:first-child{border-top:0;padding-top:0}
+.feed li span{color:var(--dim);font-size:15px;line-height:1.4}
+.feed li time{color:var(--mute);font-size:12.5px;white-space:nowrap;padding-top:2px}
+@media(max-width:640px){.lgrid.has .feed li{grid-template-columns:1fr}}
+.feed li.new span{color:var(--ink);font-weight:600}
+.feed li.in{animation:drop .5s ease-out}
+@keyframes drop{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.lk{font:600 13.5px/1.2 var(--body);color:var(--marigold);background:none;border:0;padding:4px 0 0;cursor:pointer;text-decoration:underline;grid-column:1/-1;justify-self:start}
+.made{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+.made summary{cursor:pointer;font-weight:650;color:var(--marigold);font-size:15px}
+.strip{display:flex;gap:8px;margin:12px 0;overflow-x:auto}
+.strip img{flex:0 0 auto;width:92px;aspect-ratio:9/16;object-fit:cover;border-radius:10px;border:1px solid var(--line2);background:#000}
+@media(prefers-reduced-motion:reduce){.track li.now .dot,.bar i,.spin,.ldot,.feed li.in{animation:none}.pbar i{transition:none}}
 </style>
 </head>
 <body>
@@ -99,6 +128,25 @@ input.ref::placeholder{color:var(--mute)}
       <label class="mute" for="cap" style="display:block;margin:6px 0 0">Caption. Change it if you like:</label>
       <textarea id="cap" rows="7" maxlength="2200"></textarea>
       <button class="btn ghost" id="copy">Copy caption</button>
+    </div>
+  </div>
+  <details class="made hide" id="made">
+    <summary id="madeH">See how we made it</summary>
+    <div class="strip" id="madeS"></div>
+    <ol class="feed" id="madeL"></ol>
+  </details>
+</section>
+
+<section class="card live hide" id="live">
+  <div class="lhead"><i class="ldot"></i><b>Live from your edit</b><span class="eta" id="eta" aria-live="polite"></span></div>
+  <div class="pbar"><i id="pfill"></i></div>
+  <div class="pmeta"><b id="pnum">0%</b><span id="pusual"></span></div>
+  <div class="lgrid" id="lgrid">
+    <figure class="peek hide" id="peek"><img id="peekImg" alt="A frame from your reel while we edit it"><figcaption id="peekCap"></figcaption></figure>
+    <div>
+      <ol class="feed" id="feed" aria-live="polite"></ol>
+      <p class="mute hide" id="feedNone" style="margin:0">Starting on your reel. The first update lands here in a minute or two.</p>
+      <button class="lk hide" type="button" id="feedMore"></button>
     </div>
   </div>
 </section>
@@ -245,11 +293,17 @@ function paint(o){
     $('#title').textContent = "We're making your change";
     $('#lede').textContent = "We'll email you and message you on WhatsApp when the new version is ready. You asked for:";
   } else {
-    $('#title').textContent = 'Your reel is on its way';
-    $('#lede').textContent = "We'll email you and message you on WhatsApp the moment it's ready. You can close this page.";
+    $('#title').textContent = liveOn(o) ? "We're editing your reel now" : 'Your reel is on its way';
+    $('#lede').textContent = liveOn(o) ? "Follow along below. We'll also email you and message you on WhatsApp the moment it's ready, so you can close this page any time."
+      : "We'll email you and message you on WhatsApp the moment it's ready. You can close this page.";
   }
-  if (!ready) $('#note').textContent = o.submitted ? (o.changing ? 'Change asked ' : 'Sent ') + new Date(o.submitted).toLocaleString([], {day:'numeric', month:'short', hour:'numeric', minute:'2-digit'}) + (o.changing ? '. Changes are usually done within a few hours.' : '. Most reels are ready within 24 hours.') : '';
-  paintSocial(o);
+  if (!ready) {
+    const typ = o.live && o.live.typical_min;
+    $('#note').textContent = o.submitted ? (o.changing ? 'Change asked ' : 'Sent ') + new Date(o.submitted).toLocaleString([], {day:'numeric', month:'short', hour:'numeric', minute:'2-digit'})
+      + (liveOn(o) ? '.' : o.changing ? '. Changes are usually done within a few hours.'
+        : '. Most reels are ready within 24 hours.' + (typ && o.status === 'queued' ? ' Once editing starts it takes about ' + typ + ' minutes, and you can follow it live on this page.' : '')) : '';
+  }
+  paintSocial(o); paintLive(o);
   // one free change, asked right here
   const posted = o.post && ['posting','sent','published'].includes(o.post.state);
   show('#change', ready && !posted);
@@ -356,6 +410,86 @@ function paintSocial(o){
   if (st === 'published') $('#postP').textContent = 'Your reel is live.';
 }
 
+// the edit, live: what we are doing right now, frames from the reel, and how long is left
+const baseTitle = document.title;
+const liveOn = o => !!o.live && ['editing','checking','review'].includes(o.status);
+let liveKey = '', liveFor = '', liveMax = 0, liveAt = 0, liveEl = 0, peekPick = 0, shotN = 0, feedAll = false, madeKey = '';
+const agoT = s => s == null ? '' : s < 45 ? 'just now' : s < 3570 ? Math.max(1, Math.round(s / 60)) + ' min ago' : Math.round(s / 3600) + ' h ago';
+function paintLive(o){
+  const on = liveOn(o);
+  show('#live', on);
+  if (!on) { if (document.title !== baseTitle) document.title = baseTitle; paintMade(o); return }
+  show('#busy', false); show('#made', false);
+  const L = o.live, items = L.feed || [], ol = $('#feed');
+  if (liveFor !== String(L.started)) { liveFor = String(L.started); liveMax = 0; peekPick = 0; shotN = 0; feedAll = false; liveKey = ''; ol.innerHTML = '' }
+  liveAt = Date.now(); liveEl = L.elapsed || 0;
+  const key = items.map(f => f.id).join() + '|' + feedAll;
+  if (key !== liveKey) {
+    const first = !liveKey, had = new Set([...ol.children].map(li => li.dataset.id));
+    liveKey = key; ol.innerHTML = '';
+    (feedAll ? items : items.slice(0, 5)).forEach((f, i) => {
+      const li = document.createElement('li'), s = document.createElement('span'), t = document.createElement('time');
+      li.dataset.id = f.id; li.className = (i === 0 ? 'new' : '') + (!first && !had.has(String(f.id)) ? ' in' : '');
+      s.textContent = f.text; li.append(s, t);
+      if (f.img) {
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'lk'; b.textContent = 'See this frame';
+        b.onclick = () => { peekPick = f.id; paintPeek() }; li.append(b);
+      }
+      ol.append(li);
+    });
+    show('#feedMore', !feedAll && items.length > 5); $('#feedMore').textContent = 'Show all ' + items.length + ' steps';
+  }
+  for (const li of ol.children) { const f = items.find(x => String(x.id) === li.dataset.id); li.querySelector('time').textContent = f ? agoT(f.ago) : '' }
+  show('#feedNone', !items.length);
+  const shots = items.filter(f => f.img).length;
+  if (shots !== shotN) { shotN = shots; peekPick = 0 }     // a new frame arrived: show it
+  paintPeek(); clock();
+}
+function paintPeek(){
+  const shots = ((last && last.live && last.live.feed) || []).filter(f => f.img), f = shots.find(x => x.id === peekPick) || shots[0];
+  $('#lgrid').classList.toggle('has', !!f); show('#peek', !!f);
+  if (!f) return;
+  const img = $('#peekImg'), src = API + f.img;
+  if (img.dataset.src !== src) { img.dataset.src = src; img.src = src }
+  $('#peekCap').textContent = f === shots[0] ? 'Latest frame from your reel' : 'An earlier frame';
+}
+function clock(){                                          // every second: the bar and the time left
+  const o = last, L = o && o.live;
+  if (!L || !liveOn(o)) return;
+  const el = liveEl + (Date.now() - liveAt) / 1000, usual = L.typical_min || 20, typ = usual * 60, np = L.pct || 0;
+  let pct = Math.max(np, Math.min(90, el / typ * 90));
+  if (o.status !== 'editing') pct = Math.max(pct, 96);
+  liveMax = Math.max(liveMax, Math.min(99, pct));
+  $('#pfill').style.width = liveMax.toFixed(1) + '%';
+  const byPct = np >= 30 ? el * (100 - np) / np : null, byTime = typ - el;
+  const left = byTime > 0 ? (byPct == null ? byTime : Math.min(byTime, byPct)) : (byPct == null ? 0 : Math.min(byPct, typ / 2));
+  const eta = o.status !== 'editing' ? 'Final check' : el > typ * 1.6 && np < 85 ? 'Taking a little longer than usual. Still on it.'
+    : left > 90 ? 'About ' + Math.round(left / 60) + ' min left' : 'Almost done';
+  const m = Math.floor(el / 60), txt = {pnum: Math.round(liveMax) + '%', eta, pusual: 'Started ' + (m < 1 ? 'just now' : m + ' min ago') + ' · usually about ' + usual + ' min'};
+  for (const k in txt) if ($('#' + k).textContent !== txt[k]) $('#' + k).textContent = txt[k];
+  const t = Math.round(liveMax) + '% · ' + baseTitle; if (document.title !== t) document.title = t;
+}
+$('#feedMore').onclick = () => { feedAll = true; if (last) paintLive(last) };
+function paintMade(o){                                     // on the finished reel: the steps and frames, oldest first
+  const items = (o.status === 'ready' && o.live && o.live.feed) || [], ok = items.length >= 3;
+  show('#made', ok);
+  if (!ok) return;
+  const key = items.map(f => f.id).join();
+  if (key === madeKey) return;
+  madeKey = key;
+  const steps = items.slice().reverse(), strip = $('#madeS'), ol = $('#madeL');
+  $('#madeH').textContent = 'See how we made it · ' + steps.length + ' steps';
+  strip.innerHTML = ''; ol.innerHTML = '';
+  for (const f of steps.filter(x => x.img)) {
+    const im = document.createElement('img'); im.loading = 'lazy'; im.alt = 'A frame from your reel while we edited it'; im.src = API + f.img; strip.append(im);
+  }
+  show('#madeS', strip.children.length > 0);
+  for (const f of steps) {
+    const li = document.createElement('li'), s = document.createElement('span'), t = document.createElement('time');
+    s.textContent = f.text; t.textContent = new Date(f.t).toLocaleTimeString([], {hour:'numeric', minute:'2-digit'}); li.append(s, t); ol.append(li);
+  }
+}
+
 async function tick(){
   if (!token) { show('#nf'); show('#progress', false); gone = true; return }
   lastTick = Date.now();
@@ -368,6 +502,7 @@ async function tick(){
 // fast while something is happening, slow once the reel just sits there ready
 setInterval(() => {
   if (gone || document.hidden) return;
+  clock();
   const o = last, busy = !o || o.status !== 'ready' || posting(o) || igTab;
   if (Date.now() - lastTick >= (busy ? 5000 : 30000)) tick();
 }, 1000);

@@ -155,9 +155,12 @@ input.ref::placeholder{color:var(--mute)}
     <p class="mute" id="mBuyP" style="margin:0 0 12px">Same as this one: you send photos or videos, we send back a finished reel with a caption. No auto-debit. Reels you don't use are refunded if you ask within 60 days.</p>
     <div id="offers"></div>
     <div id="payBox" class="hide">
-      <a class="btn primary" id="payApp" href="#">Pay in your UPI app</a>
-      <p class="mute" style="margin:0 0 6px">Or pay this UPI ID from any app (GPay, PhonePe, Paytm):</p>
-      <div class="payid"><span id="payVpa"></span><button id="payCopy" type="button">Copy</button></div>
+      <a class="btn primary hide" id="payLink" href="#" target="_blank" rel="noopener">Pay by card</a>
+      <div id="payUpi" class="hide">
+        <a class="btn primary" id="payApp" href="#">Pay in your UPI app</a>
+        <p class="mute" style="margin:0 0 6px">Or pay this UPI ID from any app (GPay, PhonePe, Paytm):</p>
+        <div class="payid"><span id="payVpa"></span><button id="payCopy" type="button">Copy</button></div>
+      </div>
       <p class="mute" style="margin:0 0 6px">Paid? Tell us here and we unlock your reels:</p>
       <input class="ref" id="payRef" maxlength="40" placeholder="UPI reference number (optional)" inputmode="numeric" autocomplete="off">
       <button class="btn ghost" id="payDone">I've paid</button>
@@ -165,7 +168,7 @@ input.ref::placeholder{color:var(--mute)}
     <button class="btn primary hide" id="askGo">I want this</button>
     <div class="okmsg hide" id="askOK"><i>✓</i><span>Got it. We'll send you how to pay on WhatsApp and email today.</span></div>
     <p class="err hide" id="buyE"></p>
-    <span class="mute"><a class="mute" href="https://arga.co.in/#pricing" target="_blank" rel="noopener">See all plans</a> · <a class="mute" href="https://arga.co.in/refunds.html" target="_blank" rel="noopener">Refund policy</a></span>
+    <span class="mute"><a class="mute" id="plansA" href="https://arga.co.in/#pricing" target="_blank" rel="noopener">See all plans</a> · <a class="mute" href="https://arga.co.in/refunds.html" target="_blank" rel="noopener">Refund policy</a></span>
   </div>
 </section>
 
@@ -195,7 +198,8 @@ const STEPS = [['received','Files received','Your photos and videos reached Arga
   ['editing','Editing your reel','Picking the best moments, cutting, text, music'],['checking','Final check','Sound, text and every frame checked'],['ready','Ready','Watch, download and post']];
 const ORDER = {queued:1, editing:2, checking:3, review:3, ready:4, failed:2};
 let last = null, shownFor = '', capTouched = false, igTab = null, lastTick = 0, gone = false, pick = '', asked = false;
-const rs = n => '₹' + Number(n).toLocaleString('en-IN');
+const money = (n, c) => !c || c === 'INR' ? '₹' + Number(n).toLocaleString('en-IN') : ({USD: '$', AUD: 'A$', EUR: '€', GBP: '£'}[c] || c + ' ') + Number(n).toLocaleString('en-US');
+let viaLink = false;
 const hasIG = o => (o.social || []).some(a => a.platform === 'instagram');
 const igName = o => ((o.social || []).find(a => a.platform === 'instagram') || {}).username || '';
 const posting = o => o.post && (o.post.state === 'posting' || o.post.state === 'sent');
@@ -268,7 +272,7 @@ function paintPlan(o){
     $('#nextGo').textContent = p.draft ? 'Finish my next reel' : 'Make my next reel';
     $('#mUntil').textContent = p.until ? 'Use them by ' + new Date(p.until).toLocaleDateString([], {day:'numeric', month:'short', year:'numeric'}) + '.' : '';
   }
-  if (wait) $('#mWaitT').textContent = p.pending.label + ' · ' + rs(p.pending.amount);
+  if (wait) $('#mWaitT').textContent = p.pending.label + ' · ' + money(p.pending.amount, p.pending.cur);
   if (!left && !wait) {
     $('#mBuyH').textContent = o.paid ? 'Get more reels' : 'Want more reels like this?';
     const box = $('#offers'), offers = p.offers || [];
@@ -278,17 +282,25 @@ function paintPlan(o){
       for (const x of offers) {
         const b = document.createElement('button'); b.type = 'button'; b.className = 'offer' + (x.plan === pick ? ' on' : '');
         b.innerHTML = '<b><span></span><span></span></b><small></small>';
-        b.querySelector('b span').textContent = x.label; b.querySelector('b span:last-child').textContent = rs(x.amount);
+        b.querySelector('b span').textContent = x.label; b.querySelector('b span:last-child').textContent = money(x.amount, x.cur);
         b.querySelector('small').textContent = x.blurb || '';
         b.onclick = () => { pick = x.plan; paintPlan(last) };
         box.append(b);
       }
     }
-    const x = offers.find(y => y.plan === pick), upi = p.upi;
-    show('#payBox', !!(upi && x)); show('#askGo', !upi && !!x && !asked); show('#askOK', !upi && asked);
+    const x = offers.find(y => y.plan === pick), inr = !x || !x.cur || x.cur === 'INR', upi = x && inr ? p.upi : null, link = x && x.link, can = !!(upi || link);
+    viaLink = !!link && !upi;
+    show('#payBox', can); show('#askGo', !can && !!x && !asked); show('#askOK', !can && asked);
+    show('#payLink', !!link); show('#payUpi', !!upi);
+    $('#mBuyP').textContent = p.cur && p.cur !== 'INR'
+      ? 'Same as this one: you send photos or clips, we send back finished videos with captions. You pay month by month. No auto-debit.'
+      : "Same as this one: you send photos or videos, we send back a finished reel with a caption. No auto-debit. Reels you don't use are refunded if you ask within 60 days.";
+    $('#plansA').href = p.cur && p.cur !== 'INR' ? 'https://arga.co.in/global.html' : 'https://arga.co.in/#pricing';
+    $('#payRef').placeholder = upi && !link ? 'UPI reference number (optional)' : 'Payment reference (optional)';
+    if (link) { $('#payLink').href = link; $('#payLink').textContent = 'Pay ' + money(x.amount, x.cur) + (inr ? ' online' : ' by card') }
     if (upi && x) {
       $('#payVpa').textContent = upi.vpa;
-      $('#payApp').textContent = 'Pay ' + rs(x.amount) + ' in your UPI app';
+      $('#payApp').textContent = 'Pay ' + money(x.amount, x.cur) + ' in your UPI app';
       $('#payApp').href = 'upi://pay?pa=' + encodeURIComponent(upi.vpa) + '&pn=' + encodeURIComponent(upi.name) + '&am=' + x.amount + '.00&cu=INR&tn=' + encodeURIComponent('Arga ' + x.label);
       show('#payApp', /Android|iPhone|iPad/i.test(navigator.userAgent));
     }
@@ -436,7 +448,7 @@ $('#askGo').addEventListener('click', async () => {
 });
 $('#payDone').addEventListener('click', async () => {
   const b = $('#payDone'); b.disabled = true; b.textContent = 'Sending…'; show('#buyE', false);
-  const j = await send('buy', {plan: pick, paid: true, ref: $('#payRef').value});
+  const j = await send('buy', {plan: pick, paid: true, ref: $('#payRef').value, via_link: viaLink});
   b.disabled = false; b.textContent = "I've paid";
   if (j.ok) tick(); else fail('#buyE', j);
 });

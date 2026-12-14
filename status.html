@@ -75,6 +75,7 @@ input.ref{width:100%;font:15px/1.5 var(--body);color:var(--ink);background:rgba(
 input.ref::placeholder{color:var(--mute)}
 select.ref{width:100%;font:15px/1.5 var(--body);color:var(--ink);background:rgba(0,0,0,.35);border:1px solid var(--line2);border-radius:12px;padding:12px 14px;margin:0 0 10px;min-height:50px}
 .auto{margin-top:14px;border-top:1px solid var(--line);padding-top:14px}
+.own{margin:0 0 14px;padding:14px;border:1px solid var(--line);border-radius:14px}
 .auto b{display:block;font-size:16.5px}
 .left{display:flex;align-items:baseline;gap:10px;margin:0 0 12px}
 .left b{font:800 40px/1 var(--display);color:var(--marigold)}
@@ -164,6 +165,12 @@ select.ref{width:100%;font:15px/1.5 var(--body);color:var(--ink);background:rgba
   <h2 id="postH">Let Arga post it for you</h2>
   <p class="mute" id="postP" style="margin:0 0 14px">Connect your Instagram once, about 30 seconds. Then post any reel with one tap. On a paid plan, Arga can post every new reel for you at a time you pick.</p>
   <div id="accs"></div>
+  <div class="own hide" id="ownBox">
+    <p style="margin:0 0 10px"><b>First, your own posting account.</b> Arga posts through a free account in your name with Zernio, the posting service we use. Sign up with your email (or sign in), tap <b>Authorize</b>, and you come straight back here. About 2 minutes. Then you connect Instagram.</p>
+    <a class="btn ig" id="ownGo" href="#">Make my free posting account</a>
+    <p class="mute" style="margin:8px 0 0;font-size:13px">Stuck? <a href="https://cal.id/abhi-raj/partnership-call" target="_blank" rel="noopener">Book a 15-minute setup call</a> and we'll do it with you.</p>
+  </div>
+  <div class="okmsg hide" id="ownOK"><i>✓</i><span id="ownOKT">Your posting account is ready. Now connect Instagram.</span></div>
   <button class="btn ig" id="connIG">Connect Instagram</button>
   <p class="mute" style="margin:2px 0 0;font-size:13px" id="postN">Instagram opens its own login screen, so keep your Instagram password handy (or tap "Forgot password?" there to get a login code). We never see your password.</p>
   <div id="postBox" class="hide">
@@ -254,10 +261,12 @@ const API = location.hostname.endsWith('sslip.io') || location.hostname === 'loc
 const $ = s => document.querySelector(s);
 const show = (s, on = true) => $(s).classList.toggle('hide', !on);
 const token = new URLSearchParams(location.search).get('o') || '';
+const zBack = new URLSearchParams(location.search).get('zernio') || '';   // back from making their own posting account
+if (zBack) try { history.replaceState(null, '', location.pathname + '?o=' + encodeURIComponent(token)) } catch(e) {}
 const STEPS = [['received','Files received','Your photos and videos reached Arga'],['queued','In the queue','Waiting for an editing slot'],
   ['editing','Editing your reel','Picking the best moments, cutting, text, music'],['checking','Final check','Sound, text and every frame checked'],['ready','Ready','Watch, download and post']];
 const ORDER = {queued:1, editing:2, checking:3, review:3, ready:4, failed:2};
-let last = null, shownFor = '', capTouched = false, igTab = null, lastTick = 0, gone = false, pick = '', asked = false;
+let last = null, shownFor = '', capTouched = false, igTab = null, lastTick = 0, gone = false, pick = '', asked = false, zShown = false;
 const money = (n, c) => !c || c === 'INR' ? '₹' + Number(n).toLocaleString('en-IN') : ({USD: '$', AUD: 'A$', EUR: '€', GBP: '£'}[c] || c + ' ') + Number(n).toLocaleString('en-US');
 let viaLink = false;
 const hasIG = o => (o.social || []).some(a => a.platform === 'instagram');
@@ -395,6 +404,22 @@ function paintSocial(o){
     box.append(d);
   }
   show('#connIG', !ig); show('#postN', !ig);
+  const own = o.own_posting || {}, needOwn = !ig && !!o.can_own && (!own.on || !!own.reauth);
+  show('#ownBox', needOwn); show('#ownOK', !ig && !!own.on && !own.reauth);
+  if (needOwn) {
+    show('#connIG', false); show('#postN', false);
+    $('#ownGo').href = API + '/api/trial/zernio-start?t=' + encodeURIComponent(token);
+    $('#ownGo').textContent = own.reauth ? 'Approve Arga again' : 'Make my free posting account';
+  }
+  if (zBack && !zShown) {                              // just back from Zernio's approval screen
+    zShown = true;
+    const m = {denied: "You didn't approve Arga, so nothing changed. Tap the button whenever you're ready.",
+      connected: 'Your Instagram is already connected, so nothing needed changing.',
+      expired: 'That took a little long. Please tap the button again.',
+      verify: 'Please finish verifying your email and WhatsApp first.'}[zBack]
+      || (zBack === 'ok' ? '' : "Something went wrong on our side. Please try again in a minute, or book a setup call.");
+    if (m) { $('#postE').textContent = m; show('#postE') }
+  }
   if (ig) igTab = null;
   if (ready) {
     $('#postH').textContent = 'Post it to Instagram';
@@ -406,6 +431,9 @@ function paintSocial(o){
     $('#postH').textContent = 'Get ready to post';
     $('#postP').textContent = 'Connect your Instagram now, about 30 seconds. When your reel is ready, you post it from this page with one tap.';
   }
+  if (needOwn) $('#postP').textContent = own.reauth
+    ? 'Your posting account needs one more tap: approve Arga again, then you can post as before.'
+    : 'Two quick steps: make your own free posting account, then connect Instagram. After that, post any reel with one tap or at a time you pick.';
   // auto-posting (paid plans): a time of day, in the customer's own time zone
   const A = o.auto, can = ig && o.can_auto;
   show('#autoBox', !!can);

@@ -208,6 +208,7 @@ input.ref::placeholder{color:var(--mute)}
         <a class="btn primary" id="payApp" href="#">Pay in your UPI app</a>
         <p class="mute" style="margin:0 0 6px">Or pay this UPI ID from any app (GPay, PhonePe, Paytm):</p>
         <div class="payid"><span id="payVpa"></span><button id="payCopy" type="button">Copy</button></div>
+        <p class="mute hide" id="payOwner" style="margin:-4px 0 10px"></p>
       </div>
       <p class="mute" style="margin:0 0 6px">Paid? Tell us here and we unlock your reels:</p>
       <input class="ref" id="payRef" maxlength="40" placeholder="UPI reference number (optional)" inputmode="numeric" autocomplete="off">
@@ -354,6 +355,7 @@ function paintPlan(o){
     if (link) { $('#payLink').href = link; $('#payLink').textContent = 'Pay ' + money(x.amount, x.cur) + (inr ? ' online' : ' by card') }
     if (upi && x) {
       $('#payVpa').textContent = upi.vpa;
+      show('#payOwner', !!upi.owner); $('#payOwner').textContent = upi.owner ? 'Your app will show the name ' + upi.owner + '. That is Arga\'s owner.' : '';
       $('#payApp').textContent = 'Pay ' + money(x.amount, x.cur) + ' in your UPI app';
       $('#payApp').href = 'upi://pay?pa=' + encodeURIComponent(upi.vpa) + '&pn=' + encodeURIComponent(upi.name) + '&am=' + x.amount + '.00&cu=INR&tn=' + encodeURIComponent('Arga ' + x.label);
       show('#payApp', /Android|iPhone|iPad/i.test(navigator.userAgent));

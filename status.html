@@ -73,6 +73,9 @@ textarea::placeholder{color:var(--mute)}
 .payid button{flex:0 0 auto;font:600 14px/1 var(--body);color:var(--ink);background:rgba(255,255,255,.08);border:1px solid var(--line2);border-radius:9px;padding:9px 12px;cursor:pointer}
 input.ref{width:100%;font:15px/1.5 var(--body);color:var(--ink);background:rgba(0,0,0,.35);border:1px solid var(--line2);border-radius:12px;padding:12px 14px;margin:6px 0 10px}
 input.ref::placeholder{color:var(--mute)}
+select.ref{width:100%;font:15px/1.5 var(--body);color:var(--ink);background:rgba(0,0,0,.35);border:1px solid var(--line2);border-radius:12px;padding:12px 14px;margin:0 0 10px;min-height:50px}
+.auto{margin-top:14px;border-top:1px solid var(--line);padding-top:14px}
+.auto b{display:block;font-size:16.5px}
 .left{display:flex;align-items:baseline;gap:10px;margin:0 0 12px}
 .left b{font:800 40px/1 var(--display);color:var(--marigold)}
 .reels{list-style:none;margin:0;padding:0}
@@ -159,12 +162,14 @@ input.ref::placeholder{color:var(--mute)}
 
 <section class="card hide" id="post">
   <h2 id="postH">Let Arga post it for you</h2>
-  <p class="mute" id="postP" style="margin:0 0 14px">Connect your Instagram once, about 30 seconds. On Autopilot, Arga posts your reels at the best time, and you approve every reel before it goes out.</p>
+  <p class="mute" id="postP" style="margin:0 0 14px">Connect your Instagram once, about 30 seconds. Then post any reel with one tap. On a paid plan, Arga can post every new reel for you at a time you pick.</p>
   <div id="accs"></div>
   <button class="btn ig" id="connIG">Connect Instagram</button>
   <p class="mute" style="margin:2px 0 0;font-size:13px" id="postN">Instagram opens its own login screen, so keep your Instagram password handy (or tap "Forgot password?" there to get a login code). We never see your password.</p>
   <div id="postBox" class="hide">
+    <div class="wait hide" id="postSch"><span aria-hidden="true">🗓️</span><span id="postSchT"></span></div>
     <button class="btn ig" id="postGo">Post to Instagram now</button>
+    <button class="btn ghost hide" id="postStop">Don't post this one</button>
     <div id="postSure" class="hide">
       <p style="margin:0 0 12px" id="postQ"></p>
       <div class="row"><button class="btn ig" id="postYes">Yes, post it</button><button class="btn ghost" id="postNo">Not yet</button></div>
@@ -172,6 +177,12 @@ input.ref::placeholder{color:var(--mute)}
     <div class="wait hide" id="postW"><span class="spin"></span><span id="postWT"></span></div>
     <div class="okmsg hide" id="postOK"><i>✓</i><span id="postOKT"></span></div>
     <a class="btn ghost hide" id="postLink" href="#" target="_blank" rel="noopener">See it on Instagram</a>
+  </div>
+  <div class="auto hide" id="autoBox">
+    <b>Post every reel for me</b>
+    <p class="mute" id="autoP" style="margin:4px 0 10px"></p>
+    <div id="autoOff"><div class="row"><select class="ref" id="autoTime" aria-label="Time to post"></select><button class="btn primary" id="autoOn">Turn on</button></div></div>
+    <button class="btn ghost hide" id="autoStop">Turn off auto-posting</button>
   </div>
   <p class="err hide" id="postE"></p>
 </section>
@@ -395,13 +406,30 @@ function paintSocial(o){
     $('#postH').textContent = 'Get ready to post';
     $('#postP').textContent = 'Connect your Instagram now, about 30 seconds. When your reel is ready, you post it from this page with one tap.';
   }
+  // auto-posting (paid plans): a time of day, in the customer's own time zone
+  const A = o.auto, can = ig && o.can_auto;
+  show('#autoBox', !!can);
+  if (can) {
+    const sel = $('#autoTime');
+    if (!sel.options.length) for (const t of (o.auto_times || [])) {
+      const op = document.createElement('option'); op.value = t; op.textContent = clockT(t); op.selected = t === '19:30'; sel.append(op);
+    }
+    show('#autoOff', !A); show('#autoStop', !!A);
+    $('#autoP').textContent = A
+      ? 'On. Every new reel goes on your Instagram at ' + clockT(String(A.hour).padStart(2, '0') + ':' + String(A.minute).padStart(2, '0')) + ' your time (' + A.tz.replace(/_/g, ' ') + '), at least 3 hours after it is ready, so you can watch it first, ask for a change, or stop it.'
+      : 'Pick a time. Every new reel then goes on your Instagram at that time, your time, at least 3 hours after it is ready, so you can watch it first, ask for a change, or stop it.';
+  }
   // the post itself
   const p = o.post, st = p ? p.state : '';
   show('#postBox', ready && ig);
   if (!(ready && ig)) return;
   const u = (p && p.username) || igName(o), sure = !$('#postSure').classList.contains('hide');
-  show('#postGo', (!st || st === 'failed') && !sure);
-  $('#postGo').textContent = st === 'failed' ? 'Try posting again' : 'Post to Instagram now';
+  const sch = st === 'scheduled' || st === 'scheduling';
+  show('#postSch', sch); $('#postSchT').textContent = st === 'scheduling' ? 'Scheduling your reel…' : 'Set to post on ' + (p.when_text || '') + ', your time.';
+  show('#postStop', st === 'scheduled' && !sure);
+  show('#postGo', (!st || st === 'failed' || st === 'scheduled') && !sure);
+  $('#postGo').textContent = st === 'failed' ? 'Try posting again' : st === 'scheduled' ? 'Post it now instead' : 'Post to Instagram now';
+  if (sch) $('#postP').textContent = 'This reel is scheduled. You can still change the caption above before it goes, post it now, or stop it.';
   show('#postW', st === 'posting' || st === 'sent');
   $('#postWT').textContent = st === 'posting' ? 'Sending your reel to Instagram…' : 'Instagram is processing your reel. This takes about a minute.';
   show('#postOK', st === 'published');
@@ -544,10 +572,34 @@ async function connect(any){
 $('#connIG').addEventListener('click', () => connect(false));
 
 // post to Instagram: ask once, then go
+const clockT = t => { const [h, m] = t.split(':').map(Number); return (h % 12 || 12) + ':' + String(m).padStart(2, '0') + (h < 12 ? ' am' : ' pm') };
 $('#postGo').addEventListener('click', () => {
-  const u = igName(last || {});
-  $('#postQ').textContent = 'This posts the reel to Instagram' + (u ? ' @' + u : '') + ' right now, with the caption above. OK?';
-  show('#postSure'); show('#postGo', false); show('#postE', false);
+  const u = igName(last || {}), sch = last && last.post && last.post.state === 'scheduled';
+  $('#postQ').textContent = 'This posts the reel to Instagram' + (u ? ' @' + u : '') + ' right now' + (sch ? ' instead of at the scheduled time' : '') + ', with the caption above. OK?';
+  show('#postSure'); show('#postGo', false); show('#postStop', false); show('#postE', false);
+});
+$('#postStop').addEventListener('click', async () => {
+  const b = $('#postStop'); b.disabled = true; b.textContent = 'Stopping…';
+  const j = await send('unschedule', {});
+  b.disabled = false; b.textContent = "Don't post this one";
+  if (!j.ok) fail('#postE', j); else show('#postE', false);
+  tick();
+});
+$('#autoOn').addEventListener('click', async () => {
+  const b = $('#autoOn'), [h, m] = $('#autoTime').value.split(':').map(Number);
+  let tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '' } catch(e) {}
+  b.disabled = true; b.textContent = 'Turning on…';
+  const j = await send('autopost', {on: true, hour: h, minute: m, tz});
+  b.disabled = false; b.textContent = 'Turn on';
+  if (!j.ok) fail('#postE', j); else show('#postE', false);
+  tick();
+});
+$('#autoStop').addEventListener('click', async () => {
+  const b = $('#autoStop'); b.disabled = true; b.textContent = 'Turning off…';
+  const j = await send('autopost', {on: false});
+  b.disabled = false; b.textContent = 'Turn off auto-posting';
+  if (!j.ok) fail('#postE', j); else show('#postE', false);
+  tick();
 });
 $('#postNo').addEventListener('click', () => { show('#postSure', false); show('#postGo') });
 $('#postYes').addEventListener('click', async () => {

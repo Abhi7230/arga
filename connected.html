@@ -96,7 +96,7 @@ async function run(){
     const back = $('#help'); back.textContent = 'Back to WhatsApp';
     if (q.get('connected') && !q.get('error')) {
       const u = clean(q.get('username'));
-      state('', '✓', P + ' connected', (u ? '@' + u + ' is' : 'Your account is') + ' connected to Arga. Go back to WhatsApp and send your next video.');
+      state('', '✓', P + ' connected', (u ? '@' + u + ' is' : 'Your account is') + ' connected to Arga. You can go back to WhatsApp now.');
       back.href = 'https://wa.me/916203925894?text=' + encodeURIComponent('Connected ' + P + '!');
     } else {
       state('err', '!', "That didn't connect", "No problem. Message us on WhatsApp and we'll send you a fresh link.");
@@ -111,7 +111,7 @@ async function run(){
     const got = (list || []).find(a => a.platform === plat && (!want || clean(a.username).toLowerCase() === want.toLowerCase())) || (list || []).find(a => a.platform === plat);
     if (got || (list === null && want)) {
       const u = clean(got ? got.username : want);
-      state('', '✓', P + ' connected', (u ? '@' + u + ' is' : 'Your account is') + ' connected to Arga. ' + (plat === 'instagram' ? 'Go back to your reel and post it with one tap. Nothing goes on your Instagram unless you tap Post.' : 'On Autopilot, Arga posts your reels there at the best time, and you approve every reel before it goes out.'));
+      state('', '✓', P + ' connected', (u ? '@' + u + ' is' : 'Your account is') + ' connected to Arga. ' + (plat === 'instagram' ? 'Go back to your reel and post it with one tap. Nothing goes on your Instagram unless you tap Post or pick a posting time.' : 'You can close this page.'));
       show('#back'); return;
     }
     state('err', '!', 'Almost there', P + " said yes, but we can't see the account yet. Tap Try again, or message us and we'll finish it.");

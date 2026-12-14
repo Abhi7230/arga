@@ -132,7 +132,7 @@
       await showWords(set); await wait(300);
       activate(2); await typeCaption(set.caption); tags.textContent = set.tags; await wait(900);
       activate(3); await wait(700); okBtn.classList.add("tap"); okTxt.textContent = "Approved ✓"; await wait(1100);
-      activate(4); await wait(500); postTxt.innerHTML = '<span class="tick">Posted ✓</span> Instagram · YouTube Shorts'; await wait(2600);
+      activate(4); await wait(500); postTxt.innerHTML = '<span class="tick">Posted ✓</span> Instagram'; await wait(2600);
     }
   }
   loop();

@@ -99,18 +99,20 @@ input:focus,textarea:focus{outline:2px solid var(--saffron);outline-offset:1px;b
       <div><label for="city">City</label><input id="city" autocomplete="address-level2"></div>
       <div><label for="ig">Instagram <small>(optional)</small></label><input id="ig" placeholder="@yourbusiness" autocapitalize="off"></div>
     </div>
-    <label for="phone">WhatsApp number <small>(we verify it next; outside India, start with your country code, like +1)</small></label><input id="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="98765 43210" required>
+    <label for="region">Where is your business?</label><select id="region"><option value="in">India</option><option value="intl">Outside India</option></select>
+    <label for="phone" id="phoneL">WhatsApp number <small>(we verify it next)</small></label><input id="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="98765 43210">
     <label for="email">Email <small>(we send a code here)</small></label><input id="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" required>
     <div class="hp" aria-hidden="true"><label>Website<input id="website" tabindex="-1" autocomplete="off"></label></div>
+    <label style="display:flex;gap:10px;align-items:flex-start;font-weight:500"><input id="agency" type="checkbox" style="width:20px;height:20px;min-height:0;flex:none;margin:1px 0 0"><span>I'm an agency. Leave the "Made with Arga" card off my free reel.</span></label>
     <p class="err" id="e1"></p>
     <button class="btn primary wide" id="b1" type="submit">Continue</button>
-    <p class="fine">Next we verify your email and your WhatsApp number, so each business gets one free reel. By continuing you agree to the <a href="https://arga.co.in/terms.html">Terms</a> and <a href="https://arga.co.in/privacy.html">Privacy</a>.</p>
+    <p class="fine"><span id="fineV">Next we verify your email and your WhatsApp number, so each business gets one free reel.</span> By continuing you agree to the <a href="https://arga.co.in/terms.html">Terms</a> and <a href="https://arga.co.in/privacy.html">Privacy</a>.</p>
   </form>
 </section>
 
 <section class="card hide" id="s2">
   <h2>Verify it's you</h2>
-  <p class="sub">Two quick checks. This page moves on by itself when both are done.</p>
+  <p class="sub" id="verSub">Two quick checks. This page moves on by itself when both are done.</p>
   <div class="ver">
     <div class="vbox" id="vEmail">
       <h3>1. Email <span class="ok hide" id="okE">✓ verified</span></h3>
@@ -217,6 +219,7 @@ function paintPaid(){
   if (first && !$('#backPage')) { back.id = 'backPage'; back.href = 'status.html?o=' + encodeURIComponent(first.token); back.textContent = '← Back to my reels'; $('main').append(back) }
 }
 function paintVerify(){
+  $('#vWa').classList.toggle('hide', !!order.intl); if (order.intl) $('#verSub').textContent = 'One quick check, then you tell us how you want it.';
   $('#maskE').textContent = order.email;
   $('#okE').classList.toggle('hide', !order.email_verified); $('#emailForm').classList.toggle('hide', order.email_verified);
   $('#okW').classList.toggle('hide', !order.wa_verified); $('#waForm').classList.toggle('hide', order.wa_verified);
@@ -231,9 +234,21 @@ function startPoll(){
     if (order.status === 'brief') { clearInterval(poll); show(3) }
   }, 3000);
 }
+function paintRegion(){
+  const x = $('#region').value === 'intl';
+  $('#phoneL').innerHTML = x ? 'WhatsApp number <small>(optional, with country code)</small>' : 'WhatsApp number <small>(we verify it next)</small>';
+  $('#phone').placeholder = x ? '+1 555 010 0000' : '98765 43210';
+  $('#fineV').textContent = x ? 'Next we verify your email, so each business gets one free reel.' : 'Next we verify your email and your WhatsApp number, so each business gets one free reel.';
+}
+{
+  const q = new URLSearchParams(location.search), tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || '');
+  if (q.get('region') === 'intl' || (q.get('region') !== 'in' && tz && !/^Asia\/(Kolkata|Calcutta)$/.test(tz))) $('#region').value = 'intl';
+  if (q.get('for') === 'agency') $('#agency').checked = true;
+  $('#region').addEventListener('change', paintRegion); paintRegion();
+}
 $('#f1').addEventListener('submit', async ev => {
   ev.preventDefault(); $('#e1').textContent = '';
-  const body = {name:$('#name').value, business:$('#business').value, city:$('#city').value, ig:$('#ig').value, email:$('#email').value, phone:$('#phone').value, website:$('#website').value};
+  const body = {name:$('#name').value, business:$('#business').value, city:$('#city').value, ig:$('#ig').value, email:$('#email').value, phone:$('#phone').value, intl:$('#region').value === 'intl', agency:$('#agency').checked, website:$('#website').value};
   if (!body.name.trim() || !body.business.trim()) return $('#e1').textContent = 'Please add your name and your business name.';
   if (!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(body.email.trim())) return $('#e1').textContent = 'Please check your email address.';
   const b = $('#b1'); busy(b, true);
